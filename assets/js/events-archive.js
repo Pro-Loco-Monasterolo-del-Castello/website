@@ -7,11 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Si attiva solo se ci troviamo nella pagina corretta
     if (archiveContainer) {
-        fetch('data/events.json')
-            .then(response => {
-                if (!response.ok) throw new Error('Errore nel caricamento degli eventi archiviati');
-                return response.json();
-            })
+        // fetchEvents (da script.js) calcola "past" in automatico dalle date dell'evento
+        window.ProlocoEvents.fetchEvents()
             .then(events => {
                 archiveContainer.innerHTML = ''; // Rimuovi spinner caricamento
                 
@@ -51,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     card.className = isPast ? 'event-card past-card' : 'event-card';
                     card.innerHTML = `
                         <div class="event-image-wrapper">
-                            <img src="${event.image}" alt="${event.title}" class="event-image" onerror="this.src='assets/img/Monasterolo.jpg'">
+                            <img src="${event.image}" alt="${event.title}" class="event-image" loading="lazy" onerror="this.src='assets/img/web/hero-lago-mobile.jpg'">
                             <div class="event-tags-container">${tagsHTML}</div>
                         </div>
                         <div class="event-content" style="text-align: left;">
@@ -59,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <i class="fa-regular fa-calendar"></i> ${event.date}
                                 ${isPast ? '<strong style="color: #6c757d; font-size:0.85rem; margin-left: 5px;">[Concluso]</strong>' : ''}
                             </div>
-                            <h3 style="color: ${isPast ? '#555' : 'var(--primary-blue)'}; font-size: 1.4rem;">${event.title}</h3>
+                            <h3 style="color: ${isPast ? '#555' : 'var(--navy)'}; font-size: 1.4rem;">${event.title}</h3>
                             <p style="font-size:1rem;">${event.short_desc}</p>
                             <a href="${event.custom_link || 'evento.html?id=' + event.id}" class="btn-outline">${isPast ? 'Vedi Dettagli' : 'Scopri di più'}</a>
                         </div>
@@ -80,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const pastEvents = assocEvents.filter(e => e.past);
 
                     let sectionHTML = `
-                        <h3 style="color: var(--dark-blue); font-size: 2.2rem; border-bottom: 2px solid #ccc; padding-bottom: 15px; margin-bottom: 25px; display:flex; align-items:center; gap: 15px;">
+                        <h3 style="color: var(--navy); font-size: clamp(1.5rem, 4vw, 2.2rem); border-bottom: 1px solid var(--line); padding-bottom: 15px; margin-bottom: 25px; display:flex; align-items:center; gap: 15px; flex-wrap: wrap;">
                             <span class="tag-badge tag-${safeClass}" style="font-size: 1.2rem; padding: 5px 15px;">${assoc}</span> Catalogo Eventi
                         </h3>
                     `;

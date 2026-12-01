@@ -5,6 +5,8 @@
         "short_desc": "Oltre 50 anni di storia! Sabato 24 e Domenica 25 Ottobre con Flavio DJ, caldarroste fumanti, frittelle di mele, polenta cunsada, trippa e animazione bimbi.",
         "full_desc": "Oltre 50 anni di tradizione con la Proloco di Monasterolo del Castello!\n\nPROGRAMMA:\n\nSABATO 24 OTTOBRE (dalle 18:00 alle 23:00 in Piazza IV Novembre):\n- DJ set dal vivo con Flavio DJ\n- Menù: Pane e strinù, polenta cunsada (zola/ragù), trippa con verdure, caldarroste, frittelle di mele\n- In collaborazione con Bar La Dama Bianca e Bar X\n\nDOMENICA 25 OTTOBRE (dalle 14:00 alla Casa della Gente):\n- Caldarroste, frittelle di mele, pane e strinù\n- Ore 15:00 in Piazza IV Novembre: Spettacolo ed animazione per bambini e famiglie\n- Beverage by Bar X",
         "date": "Sabato 24 e Domenica 25 Ottobre 2026",
+        "start_date": "2026-10-24",
+        "end_date": "2026-10-25",
         "time": "Sabato dalle 18:00 | Domenica dalle 14:00",
         "location": "Piazza IV Novembre e Casa della Gente, Monasterolo del Castello",
         "price": "Ingresso libero (consumazioni a pagamento)",
@@ -17,7 +19,9 @@
         "booking_link": "",
         "featured": true,
         "past": false,
-        "associations": ["Proloco"],
+        "associations": [
+            "Proloco"
+        ],
         "custom_link": "sagra-caldarroste.html"
     },
     {
@@ -26,6 +30,8 @@
         "short_desc": "Una visita guidata per scoprire la storia del Castello e ammirare il suo giardino nel suggestivo scenario autunnale.",
         "full_desc": "Una visita guidata per scoprire la storia del Castello e ammirare il suo giardino nel suggestivo scenario autunnale.\n\nData: Domenica 11 Ottobre 2026\nInizio visita: ore 10:30 (Ritrovo all'ingresso del Castello 15 minuti prima, ore 10:15)\n\nPrenotazione obbligatoria solo via WhatsApp al 388 9762514.\n\nPrezzi:\n- Adulti: 4€\n- Bambini: 3€\n- Gratuito per bambini sotto i 10 anni",
         "date": "Domenica 11 Ottobre 2026",
+        "start_date": "2026-10-11",
+        "end_date": "2026-10-11",
         "time": "Inizio visita ore 10:30 (Ritrovo 15 min prima)",
         "location": "Castello di Monasterolo, Piazzetta Contessa V. Terni de Gregori, 1",
         "price": "Adulti 4€ | Bambini 3€ | Gratuito < 10 anni",
@@ -41,7 +47,9 @@
         "booking_label": "Prenota su WhatsApp: 388 9762514",
         "featured": true,
         "past": false,
-        "associations": ["Proloco"],
+        "associations": [
+            "Proloco"
+        ],
         "custom_link": "visite-castello.html"
     },
     {
@@ -50,6 +58,8 @@
         "short_desc": "Visita guidata al Castello di Monasterolo. Prenotazione obbligatoria via WhatsApp al 388 9762514.",
         "full_desc": "Un'occasione unica per immergersi nella storia e nel fascino del Castello di Monasterolo con la visita guidata.\n\nDate: Domenica 2, 9 e 23 Agosto\nInizio visita: ore 10:30 (Ritrovo all'ingresso del Castello 15 minuti prima, ore 10:15)\n\nPrenotazione obbligatoria solo via WhatsApp al 388 9762514.\n\nPrezzi:\n- Adulti: 4€\n- Bambini: 3€\n- Gratuito per bambini sotto i 10 anni",
         "date": "Domenica 2 / 9 / 23 Agosto 2026",
+        "start_date": "2026-08-02",
+        "end_date": "2026-08-23",
         "time": "Inizio visita ore 10:30 (Ritrovo 15 min prima)",
         "location": "Castello di Monasterolo, Piazzetta Contessa V. Terni de Gregori, 1",
         "price": "Adulti 4€ | Bambini 3€ | Gratuito < 10 anni",
@@ -64,7 +74,9 @@
         "booking_link": "https://wa.me/393889762514",
         "featured": false,
         "past": true,
-        "associations": ["Proloco"],
+        "associations": [
+            "Proloco"
+        ],
         "custom_link": "visite-castello.html"
     },
     {
@@ -73,6 +85,8 @@
         "short_desc": "In occasione della Festa del Voto, degustazione dell'Antica Ricetta di Monasterolo (carne o veggy), tagliere, tagliata, concerto del Gruppo Mirage e tombola.",
         "full_desc": "In occasione della Festa del Voto, la Proloco di Monasterolo del Castello, il Gruppo Castoncello e i Giovani Volontari vi aspettano per la tradizionale Sagra del Castoncello!\n\nPASTA ARTIGIANALE RIPIENA DI CARNE O VERDURE:\n- Castoncello (Antica Ricetta di Monasterolo): disponibile in versione Carne o Veggy (su prenotazione).\n\nIN ALTERNATIVA:\n- Tagliere di salumi e formaggi locali\n- Tagliata di manzo\n\nPROGRAMMA DALLE ORE 17:00 IN POI:\n- Ore 17:00: Incanto della Madonna e Processione\n- Degustazione Castoncello e sapori a Km 0\n- Concerto dal vivo con il Gruppo Mirage\n- Tombola a premi finale!\n\nPRENOTAZIONE CASTONCELLO:\nPrenotazione consigliata/obbligatoria per il Castoncello (Carne o Veggy) al 347 017 2753 (Maria).",
         "date": "12 Agosto 2026",
+        "start_date": "2026-08-12",
+        "end_date": "2026-08-12",
         "time": "Dalle ore 17:00 in poi",
         "location": "Casa della Gente e Centro Storico, Monasterolo del Castello (BG)",
         "price": "Ingresso libero (consumazioni a pagamento)",
@@ -85,50 +99,90 @@
         "booking_label": "Chiama Maria: 347 017 2753",
         "featured": false,
         "past": true,
-        "associations": ["Proloco", "Gruppo Castoncello", "GVM"],
+        "associations": [
+            "Proloco",
+            "Gruppo Castoncello",
+            "GVM"
+        ],
         "custom_link": "sagra-del-castoncello.html"
     },
     {
         "id": "Mercatino",
         "title": "Mercatino di Via Loj",
-        "short_desc": "Un viaggio tra tradizione, sapori e artigianato nel cuore di Monasterolo del Castello, dove ogni estate il borgo si anima di vita, colori e solidarietà.",
-        "full_desc": "Nel suggestivo centro storico di Monasterolo del Castello, affacciato sulle acque del Lago di Endine, prende vita ogni 14 agosto il tradizionale Mercatino di Via Loj.\n\nNato nel 1988 dall’impegno delle associazioni locali, questo evento è cresciuto negli anni fino a trasformarsi in una vera e propria festa di comunità, capace di richiamare migliaia di visitatori. Le vie del borgo si riempiono di espositori tra artigiani, hobbisti e produttori locali, offrendo un ricco percorso tra creazioni artistiche, oggetti fatti a mano e specialità gastronomiche.\n\nPasseggiando lungo Via Loj e tra i vicoli circostanti, i visitatori possono scoprire antiche tecniche artigianali, assaporare ricette della tradizione e vivere un’atmosfera autentica, fatta di profumi, musica e convivialità.\n\nParte integrante della rassegna estiva, il mercatino rappresenta anche un momento di valorizzazione del territorio e delle sue tradizioni.\n\nIl Mercatino di Via Loj non è solo un mercato, ma un’occasione per vivere il borgo e riscoprire il valore delle tradizioni locali in un’atmosfera calda e coinvolgente.",
+        "short_desc": "Dal 1988 il 14 agosto il borgo si riempie di bancarelle, sapori e musica: nel 2026 la 38ª edizione, con il ricavato in beneficenza.",
+        "full_desc": "Nel suggestivo centro storico di Monasterolo del Castello, affacciato sulle acque del Lago di Endine, prende vita ogni 14 agosto il tradizionale Mercatino di Via Loj.\n\nNato nel 1988 dall’impegno delle associazioni locali, questo evento è cresciuto negli anni fino a trasformarsi in una vera e propria festa di comunità, capace di richiamare migliaia di visitatori. Le vie del borgo si riempiono di espositori tra artigiani, hobbisti e produttori locali, offrendo un ricco percorso tra creazioni artistiche, oggetti fatti a mano e specialità gastronomiche.\n\nPasseggiando lungo Via Loj e tra i vicoli circostanti, i visitatori possono scoprire antiche tecniche artigianali, assaporare ricette della tradizione e vivere un’atmosfera autentica, fatta di profumi, musica e convivialità.\n\nParte integrante della rassegna estiva, il mercatino rappresenta anche un momento di valorizzazione del territorio e delle sue tradizioni.\n\nIl Mercatino di Via Loj non è solo un mercato, ma un’occasione per vivere il borgo e riscoprire il valore delle tradizioni locali in un’atmosfera calda e coinvolgente.\n\nNel 2026 il Mercatino ha festeggiato la sua 38ª edizione con una settantina di bancarelle, il laboratorio per bambini \"Componi il tuo cupcake\", il nuovo Punto Cocktail in via Tribulina, l'area giochi in zona Biblioteca e i go-kart a pedali vicino al Municipio. Il ricavato viene donato in beneficenza: quest'anno ad \"Aiuto Donna – Uscire dalla violenza ODV\" e all'\"Associazione Grande Baobab di Sanun\". E da vent'anni il gruppo \"Genitori For Oratorio\" di Albano Sant'Alessandro fa rivivere la Leggenda della Dama Bianca.",
         "date": "14 Agosto 2026",
+        "start_date": "2026-08-14",
+        "end_date": "2026-08-14",
         "time": "Dalle 12:00 alle 24:00",
         "location": "Vie del Paese, Monasterolo del Castello",
         "price": "Ingresso libero, consumazioni a pagamento",
         "website": "https://www.vialoj.it/",
-        "image": "assets/img/Mercatino.jpg",
+        "image": "assets/img/web/mercatino.jpg",
         "gallery": [
-            "assets/img/Mercatino.jpg"
+            "assets/img/web/mercatino.jpg"
         ],
         "booking_link": "",
         "featured": false,
         "past": true,
-        "associations": ["Proloco"]
+        "associations": [
+            "Proloco"
+        ]
     },
     {
         "id": "piazza-dance",
         "title": "Piazza Dance",
-        "short_desc": "Musica, divertimento e sfiziosità",
-        "full_desc": "Una discoteca a cielo aperto, ad ingresso libero, per tutte le età! Un evento che fa vibrare i cuori di tutta la valle, tra balli, intrattenimento, temi speciali e sfiziose degustazioni.",
-        "date": "15 Agosto 2026",
-        "time": "Ore 19:00 e 23:30",
+        "short_desc": "Un sabato al mese in estate: discoteca a cielo aperto con Flavio DJ, food & drinks e lo Strinù Blasfemo.",
+        "full_desc": "Una discoteca a cielo aperto, ad ingresso libero, per tutte le età! Ogni estate, un sabato al mese da maggio ad agosto, Piazza IV Novembre si trasforma in pista da ballo con Flavio DJ, food & drinks, le grigliate dei Giovani Volontari e lo Strinù Blasfemo.\nEdizione 2026: sabato 23 maggio, sabato 20 giugno, sabato 25 luglio e sabato 15 agosto (gran finale di Ferragosto).",
+        "date": "Un sabato al mese: 23 maggio, 20 giugno, 25 luglio, 15 agosto 2026",
+        "start_date": "2026-05-23",
+        "end_date": "2026-08-15",
+        "time": "Dalle 19:00 alle 23:30",
         "location": "Piazza IV Novembre, Monasterolo del Castello",
         "price": "Ingresso libero, consumazioni a pagamento",
         "image": "assets/img/Cannoni.jpg",
         "booking_link": "",
         "featured": false,
         "past": true,
-        "associations": ["GVM"],
+        "associations": [
+            "GVM"
+        ],
         "custom_link": "piazza-dance.html"
     },
     {
+        "id": "beach-vollake",
+        "title": "Torneo Beach Vollake",
+        "short_desc": "Il torneo di beach volley in riva al lago, al campo del Bar Biali: una settimana di partite dal 22 al 28 giugno.",
+        "full_desc": "Quinta edizione del Beach Vollake, il torneo di beach volley organizzato dai Giovani Volontari Monasterolo in collaborazione con il Bar Biali, che come ogni anno mette a disposizione il campo da gioco.\nINFO GENERALI:\n- Massimo 6 giocatori, minimo 2 donne in campo\n- Al massimo tesserati FIPAV 2025/2026 di Serie D\n- Età minima: nati dal 2010\n- Quota d'iscrizione: 15,00 € a giocatore\n- In caso di maltempo vale il regolamento allegato al modulo d'iscrizione\n- Arrivare almeno 15 minuti prima dell'orario di gioco\nISCRIZIONI: Maria 342 0206811 · Mietta 346 8490190\nCOM'È ANDATA: una decina di squadre in campo dal 22 al 28 giugno. Vittoria finale dei \"Moral winners\", davanti a \"Bar per passione non per moda\" e \"Gli imprevisti\"; quarti i \"So mia\".",
+        "date": "Dal 22 al 28 Giugno 2026",
+        "start_date": "2026-06-22",
+        "end_date": "2026-06-28",
+        "time": "Lun–Ven 19:00–23:30 | Sabato dalle 18:00",
+        "location": "Campo da beach volley del Bar Biali, Via Biali 1, Monasterolo del Castello",
+        "price": "Iscrizione 15 € a giocatore | Ingresso libero per il pubblico",
+        "website": "",
+        "image": "assets/img/web/beach-vollake-2026.jpg",
+        "gallery": [
+            "assets/img/web/beach-vollake-2026.jpg",
+            "assets/img/web/beach-vollake-2026-info.jpg"
+        ],
+        "booking_link": "tel:+393420206811",
+        "booking_label": "Iscrizioni: Maria 342 0206811",
+        "featured": true,
+        "past": false,
+        "associations": [
+            "GVM",
+            "Proloco"
+        ]
+    },
+    {
         "id": "cena-perfetta",
-        "title": "La Cena Perfetta - Cinema in Piazza",
+        "title": "La Cena Perfetta - Cinema all'aperto",
         "short_desc": "Speciale 'Cena da Film' con piatti serviti dal vivo durante la proiezione.",
-        "full_desc": "Un malavitoso dal cuore d'oro, una chef esplosiva e un ristorante che punta alla stella Michelin. Per la 10ª edizione del Cinema in Piazza, i piatti principali visti sullo schermo sono stati serviti dal vivo in contemporanea!",
+        "full_desc": "Un malavitoso dal cuore d'oro, una chef esplosiva e un ristorante che punta alla stella Michelin. Per la 10ª edizione del Cinema all'aperto, in collaborazione con il ristorante Bolen, i piatti assaggiati dai protagonisti sono stati serviti al pubblico in sincrono con le scene del film!",
         "date": "9 Luglio 2026",
+        "start_date": "2026-07-09",
+        "end_date": "2026-07-09",
         "time": "Ore 20:45",
         "location": "Ristorante Bolen",
         "price": "Menu Evento € 35 | Baby € 20",
@@ -138,15 +192,19 @@
         "booking_link": "",
         "featured": false,
         "past": true,
-        "associations": ["GVM"],
+        "associations": [
+            "GVM"
+        ],
         "custom_link": "cinema-decima-edizione.html#cena-perfetta"
     },
     {
         "id": "bella-bestia",
-        "title": "La Bella e la Bestia - Cinema in Piazza",
+        "title": "La Bella e la Bestia - Cinema all'aperto",
         "short_desc": "Magia nel cortile del Castello di Monasterolo per la 10ª edizione.",
         "full_desc": "Stia con noi! Una ragazza brillante, un principe scontroso e un maniero dove i candelabri cantano e le teiere parlano. Una serata magica nel cortile del Castello di Monasterolo sotto le stelle.",
         "date": "16 Luglio 2026",
+        "start_date": "2026-07-16",
+        "end_date": "2026-07-16",
         "time": "Ore 21:00",
         "location": "Castello di Monasterolo",
         "price": "Ingresso libero",
@@ -156,15 +214,19 @@
         "booking_link": "",
         "featured": false,
         "past": true,
-        "associations": ["GVM"],
+        "associations": [
+            "GVM"
+        ],
         "custom_link": "cinema-decima-edizione.html#bella-bestia"
     },
     {
         "id": "lo-squalo",
-        "title": "Lo Squalo - Cinema in Piazza",
-        "short_desc": "Brividi e suspense in riva al Lago di Endine al Parco Biali.",
-        "full_desc": "Ci serve una barca più grande! Un enorme squalo bianco, tre cacciatori improvvisati e la colonna sonora più nota della storia del cinema. Proiettato in riva al lago di Endine per una serata da brividi.",
+        "title": "Lo Squalo - Cinema all'aperto",
+        "short_desc": "Il telo montato dentro al lago, a filo d'acqua, e il pubblico a riva nel Parco Biali.",
+        "full_desc": "Ci serve una barca più grande! Un enorme squalo bianco, tre cacciatori improvvisati e la colonna sonora più nota della storia del cinema. Per la 10ª edizione il telo è stato montato dentro al Lago di Endine, a filo d'acqua, mentre il pubblico guardava il film dalla riva del Parco Biali: con i piedi a pochi metri... dagli squali!",
         "date": "23 Luglio 2026",
+        "start_date": "2026-07-23",
+        "end_date": "2026-07-23",
         "time": "Ore 21:00",
         "location": "Parco Biali, Riva Lago",
         "price": "Ingresso libero",
@@ -174,7 +236,9 @@
         "booking_link": "",
         "featured": false,
         "past": true,
-        "associations": ["GVM"],
+        "associations": [
+            "GVM"
+        ],
         "custom_link": "cinema-decima-edizione.html#lo-squalo"
     },
     {
@@ -183,6 +247,8 @@
         "short_desc": "Folle come il titolo, attuale come la prima volta! Proiezione speciale 10ª Edizione.",
         "full_desc": "Boom, Baby! Un imperatore viziato, una perfida consigliera e una pozione sbagliata che lo trasforma in... un lama! Per festeggiare la nostra 10ª edizione, abbiamo riportato in scena il primissimo film della nostra storia in Piazza IV Novembre.",
         "date": "30 Luglio 2026",
+        "start_date": "2026-07-30",
+        "end_date": "2026-07-30",
         "time": "Ore 21:00",
         "location": "Piazza IV Novembre",
         "price": "Ingresso libero",
@@ -192,7 +258,9 @@
         "booking_link": "",
         "featured": false,
         "past": true,
-        "associations": ["GVM"],
+        "associations": [
+            "GVM"
+        ],
         "custom_link": "cinema-decima-edizione.html#follie-imperatore"
     }
 ]

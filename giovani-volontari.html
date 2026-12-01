@@ -4,101 +4,691 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giovani Volontari | Proloco Monasterolo del Castello</title>
+    <title>Giovani Volontari Monasterolo (GVM) | Proloco Monasterolo del Castello</title>
+    <meta name="description" content="I Giovani Volontari Monasterolo: dal 2017 organizziamo il Cinema all'aperto, il Piazza Dance e gli eventi del paese. Live it. Love it.">
+    <meta name="theme-color" content="#1c1b21">
+    <link rel="icon" href="assets/img/web/gvm-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* =================================================================
+           PALETTE "GOLDEN RATIO" dei Giovani Volontari
+           Principale = verde acqua del logo GVM.
+           Accento = principale ruotato dell'angolo aureo:
+             360 / 1,618 = 222,5   ->   360 - 222,5 = 137,5 gradi
+           Toni "muted" = stessi colori con il 60% di saturazione in meno.
+           ================================================================= */
+        :root {
+            --gvm-main: #27B6B0;
+            --gvm-accent: #B62792;
+            --gvm-muted: #528B89;
+            --gvm-accent-muted: #8B527D;
+
+            --gvm-ink: #F4EFE6;          /* crema, testo principale */
+            --gvm-ink-soft: #C9C2C8;     /* testo secondario, tinto verso il magenta */
+            --gvm-bg: #1C1B21;           /* carbone */
+            --gvm-bg-2: #24222A;
+            --gvm-line: rgba(244, 239, 230, .12);
+            --gvm-on-main: #0D2423;      /* testo scuro su verde acqua (contrasto 7:1) */
+
+            --font-gvm: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+            --font-data: 'JetBrains Mono', ui-monospace, monospace;
+            --ease-out: cubic-bezier(.16, 1, .3, 1);
+        }
+
+        body.gvm-theme {
+            background: var(--gvm-bg);
+            color: var(--gvm-ink);
+            font-family: var(--font-gvm);
+        }
+
+        .gvm-theme ::selection { background: var(--gvm-accent); color: #fff; }
+        .gvm-theme { scrollbar-color: var(--gvm-muted) var(--gvm-bg); }
+        .gvm-theme :focus-visible { outline-color: var(--gvm-main); }
+
+        /* --- Navbar scura --- */
+        .gvm-theme .navbar {
+            background: rgba(28, 27, 33, .92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 0 var(--gvm-line);
+        }
+        .gvm-theme .nav-links a { color: var(--gvm-ink); }
+        .gvm-theme .nav-links a:hover { color: var(--gvm-main); background: rgba(39, 182, 176, .1); }
+        .gvm-theme .giovani-link { color: var(--gvm-main); border-left-color: var(--gvm-line); }
+
+        .gvm-theme h1, .gvm-theme h2, .gvm-theme h3 {
+            font-family: var(--font-gvm);
+            letter-spacing: -0.03em;
+            line-height: 1.02;
+            text-wrap: balance;
+        }
+
+        .gvm-wrap { width: min(100% - 40px, 1200px); margin-inline: auto; }
+
+        /* --- HERO --- */
+        .gvm-hero {
+            position: relative;
+            padding: calc(var(--nav-h) + clamp(48px, 8vw, 110px)) 0 clamp(40px, 6vw, 72px);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .gvm-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(60% 70% at 88% 8%, rgba(182, 39, 146, .26), transparent 70%),
+                radial-gradient(50% 60% at 0% 100%, rgba(39, 182, 176, .18), transparent 70%);
+        }
+
+        .gvm-hero-grid {
+            display: grid;
+            grid-template-columns: 1.618fr 1fr;   /* proporzione aurea */
+            gap: clamp(32px, 5vw, 72px);
+            align-items: center;
+        }
+
+        .gvm-hero h1 {
+            font-size: clamp(3rem, 8.2vw, 6rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .gvm-hero h1 .motto {
+            display: block;
+            color: var(--gvm-main);
+        }
+
+        .gvm-hero h1 .motto em {
+            font-style: normal;
+            color: #E46BC2;  /* magenta schiarito per il testo grande su fondo scuro */
+        }
+
+        .gvm-lead {
+            font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+            line-height: 1.55;
+            color: var(--gvm-ink-soft);
+            max-width: 34em;
+            margin-bottom: 32px;
+        }
+
+        .gvm-lead strong { color: var(--gvm-ink); font-weight: 600; }
+
+        .gvm-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .gvm-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 52px;
+            padding: 14px 26px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 1.02rem;
+            text-decoration: none;
+            border: 2px solid transparent;
+            transition: transform .3s var(--ease-out), background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .3s ease;
+        }
+
+        .gvm-btn:hover { transform: translateY(-2px); }
+
+        .gvm-btn-accent {
+            background: var(--gvm-accent);
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+        }
+
+        .gvm-btn-accent:hover { background: #9C1F7D; }
+
+        .gvm-btn-ghost {
+            color: var(--gvm-main);
+            border-color: rgba(39, 182, 176, .45);
+        }
+
+        .gvm-btn-ghost:hover { background: var(--gvm-main); color: var(--gvm-on-main); border-color: var(--gvm-main); }
+
+        .gvm-logo-wrap {
+            position: relative;
+            justify-self: center;
+            width: min(100%, 380px);
+        }
+
+        .gvm-logo-wrap img {
+            width: 100%;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+        }
+
+        .gvm-logo-caption {
+            margin-top: 18px;
+            text-align: center;
+            font-family: var(--font-data);
+            font-size: .82rem;
+            color: var(--gvm-ink-soft);
+        }
+
+        /* --- NASTRO DELLE LOCANDINE (il momento in movimento della pagina) --- */
+        .poster-ribbon {
+            margin-top: clamp(48px, 7vw, 88px);
+            overflow: hidden;
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        }
+
+        .poster-ribbon-track {
+            display: flex;
+            gap: 16px;
+            width: max-content;
+            animation: ribbon 60s linear infinite;
+        }
+
+        .poster-ribbon:hover .poster-ribbon-track,
+        .poster-ribbon:focus-within .poster-ribbon-track { animation-play-state: paused; }
+
+        @keyframes ribbon { to { transform: translateX(-50%); } }
+
+        .poster-ribbon a {
+            position: relative;
+            display: block;
+            flex: 0 0 auto;
+            height: clamp(180px, 22vw, 260px);
+            border-radius: 12px;
+            overflow: hidden;
+            text-decoration: none;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
+        }
+
+        .poster-ribbon img {
+            height: 100%;
+            width: auto;
+            display: block;
+            transition: transform .6s var(--ease-out);
+        }
+
+        .poster-ribbon a:hover img { transform: scale(1.05); }
+
+        .poster-ribbon span {
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            font-family: var(--font-data);
+            font-size: .8rem;
+            font-weight: 500;
+            background: rgba(28, 27, 33, .85);
+            color: var(--gvm-ink);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        /* --- SEZIONI --- */
+        .gvm-section {
+            padding: clamp(72px, 10vw, 128px) 0;
+            border-top: 1px solid var(--gvm-line);
+        }
+
+        .gvm-section h2 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .gvm-split {
+            display: grid;
+            grid-template-columns: 1fr 1.618fr;  /* proporzione aurea */
+            gap: clamp(32px, 6vw, 96px);
+            align-items: start;
+        }
+
+        .gvm-body p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--gvm-ink-soft);
+            max-width: 62ch;
+            margin-bottom: 18px;
+        }
+
+        .gvm-body p strong { color: var(--gvm-ink); font-weight: 600; }
+
+        .gvm-pillars {
+            list-style: none;
+            margin-top: 36px;
+            display: grid;
+            gap: 0;
+        }
+
+        .gvm-pillars li {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 18px;
+            padding: 22px 0;
+            border-top: 1px solid var(--gvm-line);
+        }
+
+        .gvm-pillars li:last-child { border-bottom: 1px solid var(--gvm-line); }
+
+        .gvm-pillars i {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            color: var(--gvm-main);
+            background: rgba(39, 182, 176, .12);
+        }
+
+        .gvm-pillars li:nth-child(2) i { color: #E46BC2; background: rgba(182, 39, 146, .16); }
+
+        .gvm-pillars h3 { font-size: 1.3rem; margin-bottom: 4px; letter-spacing: -0.01em; }
+        .gvm-pillars p { color: var(--gvm-ink-soft); line-height: 1.6; }
+
+        /* --- COSA FACCIAMO: righe editoriali --- */
+        .gvm-events {
+            list-style: none;
+            margin-top: 40px;
+            border-top: 1px solid var(--gvm-line);
+        }
+
+        .gvm-events a {
+            display: grid;
+            grid-template-columns: 1.618fr 1fr auto;
+            align-items: center;
+            gap: 24px;
+            padding: clamp(22px, 3vw, 34px) clamp(8px, 2vw, 20px);
+            border-bottom: 1px solid var(--gvm-line);
+            color: var(--gvm-ink);
+            text-decoration: none;
+            transition: background-color .35s ease;
+        }
+
+        .gvm-events a:hover {
+            background: linear-gradient(90deg, rgba(39, 182, 176, .12), rgba(182, 39, 146, .08));
+        }
+
+        .gvm-events h3 {
+            font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+            font-weight: 700;
+        }
+
+        .gvm-events .when {
+            display: block;
+            font-family: var(--font-data);
+            font-size: .85rem;
+            color: var(--gvm-main);
+            margin-bottom: 6px;
+        }
+
+        .gvm-events p { color: var(--gvm-ink-soft); line-height: 1.55; }
+
+        .gvm-events .arrow {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            border: 1.5px solid var(--gvm-line);
+            transition: background-color .3s ease, border-color .3s ease, transform .45s var(--ease-out);
+        }
+
+        .gvm-events a:hover .arrow {
+            background: var(--gvm-accent);
+            border-color: var(--gvm-accent);
+            transform: rotate(-45deg);
+        }
+
+        /* --- DIECI ESTATI --- */
+        .gvm-story {
+            display: grid;
+            grid-template-columns: 1.618fr 1fr;
+            gap: clamp(32px, 6vw, 80px);
+            align-items: center;
+        }
+
+        .gvm-story-quote {
+            font-size: clamp(1.8rem, 4.2vw, 3.2rem);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.025em;
+            margin-bottom: 28px;
+        }
+
+        .gvm-story-quote mark {
+            background: none;
+            color: var(--gvm-main);
+        }
+
+        .gvm-story-quote mark.acc { color: #E46BC2; }
+
+        .gvm-then-now {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .gvm-then-now figure {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--gvm-bg-2);
+            aspect-ratio: 4 / 5;
+        }
+
+        .gvm-then-now img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gvm-then-now figure:first-child img { filter: saturate(.7); }
+
+        .gvm-then-now figcaption {
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            font-family: var(--font-data);
+            font-size: .8rem;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--gvm-muted);
+            color: #061514;
+        }
+
+        .gvm-then-now figure:last-child figcaption { background: var(--gvm-accent); }
+
+        /* --- UNISCITI --- */
+        .gvm-join {
+            position: relative;
+            border-radius: 28px;
+            padding: clamp(36px, 6vw, 72px);
+            overflow: hidden;
+            isolation: isolate;
+            background: var(--gvm-bg-2);
+            display: grid;
+            grid-template-columns: 1.618fr 1fr;
+            gap: 32px;
+            align-items: end;
+        }
+
+        .gvm-join::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(70% 90% at 100% 0%, rgba(182, 39, 146, .35), transparent 70%),
+                radial-gradient(60% 80% at 0% 100%, rgba(39, 182, 176, .25), transparent 70%);
+        }
+
+        .gvm-join h2 { margin-bottom: 14px; }
+
+        .gvm-join p { color: var(--gvm-ink-soft); font-size: 1.1rem; line-height: 1.6; max-width: 40em; }
+
+        .gvm-join .gvm-actions { justify-content: flex-end; }
+
+        .gvm-theme footer { background: #141318; border-top: 1px solid var(--gvm-line); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 960px) {
+            .gvm-hero-grid,
+            .gvm-split,
+            .gvm-story,
+            .gvm-join { grid-template-columns: 1fr; }
+
+            .gvm-logo-wrap { order: -1; width: min(60%, 240px); justify-self: start; }
+            .gvm-join .gvm-actions { justify-content: flex-start; }
+        }
+
+        @media (max-width: 640px) {
+            .gvm-wrap { width: min(100% - 32px, 1200px); }
+            .gvm-actions .gvm-btn { flex: 1 1 100%; justify-content: center; }
+            .gvm-events a { grid-template-columns: 1fr auto; }
+            .gvm-events a > div { grid-column: 1 / -1; grid-row: 2; }
+            .gvm-events .arrow { width: 44px; height: 44px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .poster-ribbon { overflow-x: auto; mask-image: none; }
+            .poster-ribbon-track { animation: none; }
+        }
+    </style>
 </head>
 
-<body>
+<body class="gvm-theme">
 
     <header class="navbar">
         <div class="container nav-container">
             <div class="logo-group">
                 <a href="index.html" class="logo">
-                    <img src="assets/img/logo-proloco.png" alt="Logo Proloco Monasterolo del Castello">
+                    <img src="assets/img/web/logo-proloco.png" alt="Proloco Monasterolo del Castello - Home" width="160" height="90">
                 </a>
-                <a href="giovani-volontari.html" class="giovani-link">Giovani Volontari</a>
+                <a href="giovani-volontari.html" class="giovani-link" aria-current="page">Giovani Volontari</a>
             </div>
-            <nav>
+            <nav aria-label="Menu principale">
                 <ul class="nav-links">
-                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html">Home</a></li>
                     <li><a href="index.html#scopri">Il Borgo</a></li>
-                    <li><a href="index.html#eventi">Eventi</a></li>
+                    <li><a href="tutti-eventi.html">Eventi</a></li>
+                    <li><a href="cinema-10-anni.html">Cinema</a></li>
                     <li><a href="index.html#info-point">Info Point</a></li>
-                    <li><a href="index.html#contatti">Contatti</a></li>
+                    <li><a href="#contatti">Contatti</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <section class="event-detail-section bg-light" style="padding-top: 150px;">
-        <div class="container">
-            <div class="event-detail-card" style="max-width: 1000px;">
-                <div class="event-detail-body">
-                    <div style="text-align: center; margin-bottom: 20px;">
-                        <img src="assets/img/GVM-logo.png" alt="Logo Giovani Volontari Monasterolo" style="max-width: 250px; height: auto;">
+    <main>
+        <!-- HERO -->
+        <section class="gvm-hero">
+            <div class="gvm-wrap gvm-hero-grid">
+                <div>
+                    <h1>Giovani Volontari Monasterolo <span class="motto">Live it. <em>Love it.</em></span></h1>
+                    <p class="gvm-lead">Siamo nati nel <strong>2017</strong>, a 15, 16 anni, con tre serate di cinema all'aperto davanti al Municipio. Dieci estati dopo siamo adulti, organizziamo eventi per tutto il paese e la voglia è <strong>la stessa di allora</strong>.</p>
+                    <div class="gvm-actions">
+                        <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="gvm-btn gvm-btn-accent"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Unisciti a noi</a>
+                        <a href="cinema-10-anni.html" class="gvm-btn gvm-btn-ghost">La nostra storia <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
-                    <h1 class="event-detail-title" style="text-align: center; margin-bottom: 25px;">Giovani Volontari
-                        Monasterolo</h1>
-                    <div class="event-detail-meta" style="justify-content: center;">
-                        <span class="meta-item"><i class="fa-solid fa-users"></i> Unisciti a noi!</span>
-                        <span class="meta-item"><i class="fa-solid fa-hand-holding-heart"></i> Fai la differenza sul
-                            territorio</span>
-                    </div>
-                    <div class="event-detail-desc" style="font-size: 1.15rem;">
-                        <p>Il gruppo <strong>Giovani Volontari</strong> della Proloco di Monasterolo del Castello è il
-                            cuore pulsante delle nostre attività. Siamo un team di ragazzi e ragazze che amano il
-                            proprio territorio e vogliono mettersi in gioco per valorizzarlo, creando un ponte tra
-                            tradizione e innovazione.</p>
+                </div>
+                <figure class="gvm-logo-wrap">
+                    <img src="assets/img/web/gvm-logo.png" alt="Logo Giovani Volontari Monasterolo: Live it. Love it." width="320" height="320">
+                </figure>
+            </div>
 
-                        <p>Attraverso il volontariato, abbiamo la preziosa opportunità di:</p>
-                        <ul style="margin-bottom: 30px; margin-left: 20px; line-height: 1.8;">
-                            <li><strong>Supportare l'organizzazione:</strong> Partecipare attivamente alla realizzazione
-                                dei nostri eventi locali, dalla logistica alla promozione, contribuendo al successo di
-                                feste e manifestazioni.</li>
-                            <li><strong>Collaborare con la comunità:</strong> Creare momenti di aggregazione e
-                                divertimento che uniscono tutte le generazioni del nostro borgo.</li>
-                            <li><strong>Crescita personale e di gruppo:</strong> Sviluppare nuove competenze, imparare a
-                                lavorare in squadra e stringere nuove, solide amicizie in un ambiente stimolante.</li>
-                        </ul>
+            <!-- NASTRO DELLE LOCANDINE GVM
+                 Per aggiungere una locandina: copia una riga <a>...</a> qui sotto,
+                 cambia link, immagine (in assets/img/web/) e etichetta. Lo scorrimento si adatta da solo. -->
+            <div class="poster-ribbon" aria-label="Le locandine dei nostri eventi">
+                <div class="poster-ribbon-track">
+                    <a href="evento.html?id=beach-vollake"><img src="assets/img/web/beach-vollake-2026.jpg" alt="Locandina Torneo Beach Vollake 2026" loading="lazy"><span>Beach Vollake 2026</span></a>
+                    <a href="cinema-10-anni.html#anno-2017"><img src="assets/img/web/cinema-storico/cinema-2017.jpg" alt="Locandina Cinema all'aperto 2017" loading="lazy"><span>Cinema 2017</span></a>
+                    <a href="cinema-10-anni.html#anno-2018"><img src="assets/img/web/cinema-storico/cinema-2018.jpg" alt="Locandina Cinema all'aperto 2018" loading="lazy"><span>Cinema 2018</span></a>
+                    <a href="cinema-10-anni.html#anno-2019"><img src="assets/img/web/cinema-storico/cinema-2019.jpg" alt="Locandina Cinema all'aperto 2019" loading="lazy"><span>Cinema 2019</span></a>
+                    <a href="cinema-10-anni.html#anno-2020"><img src="assets/img/web/cinema-storico/cinema-2020.jpg" alt="Locandina Cinema all'aperto 2020" loading="lazy"><span>Cinema 2020</span></a>
+                    <a href="cinema-10-anni.html#anno-2021"><img src="assets/img/web/cinema-storico/cinema-2021-1.jpg" alt="Locandina Cinema all'aperto 2021" loading="lazy"><span>Cinema 2021</span></a>
+                    <a href="cinema-10-anni.html#anno-2022"><img src="assets/img/web/cinema-storico/cinema-2022.jpg" alt="Locandina Cinema all'aperto 2022" loading="lazy"><span>Cinema 2022</span></a>
+                    <a href="cinema-10-anni.html#anno-2023"><img src="assets/img/web/cinema-storico/cinema-2023.jpg" alt="Locandina Cinema all'aperto 2023" loading="lazy"><span>Cinema 2023</span></a>
+                    <a href="cinema-10-anni.html#anno-2024"><img src="assets/img/web/cinema-storico/cinema-2024.jpg" alt="Locandina Cinema all'aperto 2024" loading="lazy"><span>Cinema 2024</span></a>
+                    <a href="cinema-10-anni.html#anno-2025"><img src="assets/img/web/cinema-storico/cinema-2025.jpg" alt="Locandina Cinema all'aperto 2025" loading="lazy"><span>Cinema 2025</span></a>
+                    <a href="cinema-10-anni.html#anno-2026"><img src="assets/img/web/cinema-storico/cinema-2026.jpg" alt="Locandina Cinema all'aperto 2026, X edizione" loading="lazy"><span>Cinema 2026</span></a>
+                </div>
+            </div>
+        </section>
 
-                        <p>Se hai voglia di fare, ti piace stare in compagnia e vuoi dedicare un po' del tuo tempo per
-                            animare il nostro meraviglioso borgo sulle sponde del Lago di Endine, sei la persona giusta!
-                            <strong>Non è necessaria alcuna esperienza pregressa</strong>, ma solo tanto entusiasmo,
-                            idee fresche e voglia di partecipare.</p>
-                    </div>
+        <!-- CHI SIAMO -->
+        <section class="gvm-section">
+            <div class="gvm-wrap gvm-split">
+                <h2 data-reveal>Il cuore giovane della Proloco</h2>
+                <div class="gvm-body" data-reveal>
+                    <p>Il gruppo <strong>Giovani Volontari Monasterolo</strong> è il cuore pulsante delle attività della Proloco: ragazze e ragazzi che amano il proprio paese e si mettono in gioco per valorizzarlo, facendo da ponte tra tradizione e novità.</p>
+                    <p>Se hai voglia di fare, ti piace stare in compagnia e vuoi dedicare un po' del tuo tempo ad animare il nostro borgo sulle sponde del Lago di Endine, sei la persona giusta. <strong>Non serve esperienza</strong>: bastano entusiasmo, idee fresche e voglia di partecipare.</p>
 
-                    <div style="text-align: center; margin-top: 50px;">
-                        <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank"
-                            class="btn btn-whatsapp" style="font-size: 1.2rem; padding: 15px 40px;">
-                            <i class="fa-brands fa-whatsapp" style="margin-right: 8px;"></i> Unisciti a noi su WhatsApp!
+                    <ul class="gvm-pillars">
+                        <li>
+                            <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+                            <div>
+                                <h3>Organizziamo</h3>
+                                <p>Dalla logistica alla promozione, mettiamo in piedi gli eventi del paese e li facciamo funzionare.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                            <div>
+                                <h3>Facciamo comunità</h3>
+                                <p>Creiamo momenti di aggregazione e divertimento che uniscono tutte le generazioni del borgo.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+                            <div>
+                                <h3>Cresciamo insieme</h3>
+                                <p>Impariamo a lavorare in squadra, sviluppiamo nuove competenze e stringiamo amicizie solide.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- COSA FACCIAMO -->
+        <section class="gvm-section">
+            <div class="gvm-wrap">
+                <h2 data-reveal>Cosa facciamo</h2>
+                <ul class="gvm-events">
+                    <li data-reveal>
+                        <a href="cinema-10-anni.html">
+                            <h3>Cinema all'aperto</h3>
+                            <div><span class="when">Luglio &middot; dal 2017, 10 edizioni</span><p>Il seme da cui è nato il gruppo. Dal 2022 è itinerante: da Moj al centro fino a Brione, e nel 2026 perfino sul lago.</p></div>
+                            <span class="arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                         </a>
+                    </li>
+                    <li data-reveal>
+                        <a href="evento.html?id=beach-vollake">
+                            <h3>Beach Vollake</h3>
+                            <div><span class="when">Fine giugno &middot; 5 edizioni</span><p>Il nostro torneo di beach volley al campo del Bar Biali, una settimana di partite in riva al lago.</p></div>
+                            <span class="arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </li>
+                    <li data-reveal>
+                        <a href="piazza-dance.html">
+                            <h3>Piazza Dance</h3>
+                            <div><span class="when">Maggio &ndash; Agosto &middot; un sabato al mese</span><p>Discoteca a cielo aperto in Piazza IV Novembre, con DJ e food &amp; drinks.</p></div>
+                            <span class="arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </li>
+                    <li data-reveal>
+                        <a href="sagra-del-castoncello.html">
+                            <h3>Le sagre del paese</h3>
+                            <div><span class="when">Agosto &middot; Ottobre</span><p>Al fianco della Proloco alla Sagra del Castoncello e alla Sagra delle Caldarroste, dove serviamo il nostro Scrigno del Lago.</p></div>
+                            <span class="arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </li>
+                    <li data-reveal>
+                        <a href="evento.html?id=Mercatino">
+                            <h3>Mercatino di Via Loj</h3>
+                            <div><span class="when">14 Agosto &middot; 38 edizioni</span><p>Una settantina di bancarelle nel centro storico e il ricavato donato in beneficenza.</p></div>
+                            <span class="arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </li>
+                    <li data-reveal>
+                        <a href="piazza-dance.html#strinu">
+                            <h3>Lo stand GVM</h3>
+                            <div><span class="when">In tutte le nostre serate</span><p>Grigliate, il leggendario Strinù Blasfemo in rotolo di piadina e lo Scrigno del Lago: mele impastellate, fritte e passate nello zucchero.</p></div>
+                            <span class="arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- DIECI ESTATI -->
+        <section class="gvm-section">
+            <div class="gvm-wrap gvm-story">
+                <div data-reveal>
+                    <p class="gvm-story-quote">Da <mark>3 serate</mark> davanti al Municipio a <mark class="acc">38 proiezioni</mark> in dieci anni, in giro per tutto il paese.</p>
+                    <div class="gvm-body">
+                        <p>Nel 2017 il biglietto costava 2 euro e il cinema si faceva nel piazzale del Comune. Nel 2026, per la decima edizione, abbiamo servito i piatti del film durante la proiezione, aperto il cortile del Castello e montato lo schermo dentro al lago, con il pubblico a riva. E l'ultima sera abbiamo rimesso in piazza <strong>Le Follie dell'Imperatore</strong>: lo stesso film con cui avevamo iniziato.</p>
+                    </div>
+                    <a href="cinema-10-anni.html" class="gvm-btn gvm-btn-ghost">Sfoglia le 10 edizioni <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="gvm-then-now" data-reveal>
+                    <figure>
+                        <img src="assets/img/web/cinema-storico/cinema-2017.jpg" alt="La prima locandina del Cinema all'aperto, 2017" loading="lazy">
+                        <figcaption>2017 &middot; I edizione</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/img/web/cinema-storico/cinema-2026.jpg" alt="La locandina della X edizione del Cinema all'aperto, 2026" loading="lazy">
+                        <figcaption>2026 &middot; X edizione</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- UNISCITI -->
+        <section class="gvm-section">
+            <div class="gvm-wrap">
+                <div class="gvm-join" data-reveal>
+                    <div>
+                        <h2>C'è posto anche per te</h2>
+                        <p>Non serve esperienza. Scrivici sul canale WhatsApp e vieni a dare una mano alla prossima serata: il resto lo impari con noi.</p>
+                    </div>
+                    <div class="gvm-actions">
+                        <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="gvm-btn gvm-btn-accent"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Canale WhatsApp</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <footer id="contatti">
-        <div class="container footer-content">
-            <div class="footer-info">
-                <h3>Proloco Monasterolo del Castello</h3>
-                <p>Valorizziamo il nostro territorio.</p>
+    <footer id="contatti" class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="assets/img/web/logo-proloco.png" alt="Proloco Monasterolo del Castello" width="160" height="90" loading="lazy">
+                <p>Valorizziamo il nostro territorio: arte, cultura e natura sul Lago di Endine.</p>
             </div>
-            <div class="footer-social">
-                <p>Rimani aggiornato:</p>
-                <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank"
-                    class="social-link wa-link">
-                    <i class="fa-brands fa-whatsapp"></i> Iscriviti al Canale
-                </a>
+            <div>
+                <h3>Esplora</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html#scopri">Il Borgo</a></li>
+                    <li><a href="tutti-eventi.html">Tutti gli eventi</a></li>
+                    <li><a href="cinema-10-anni.html">Cinema all'aperto</a></li>
+                    <li><a href="piazza-dance.html">Piazza Dance</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contatti</h3>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Via Biali, 1 &middot; 24060 Monasterolo del Castello (BG)</li>
+                    <li><a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="wa-link"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Canale WhatsApp</a></li>
+                </ul>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Proloco Monasterolo del Castello. Tutti i diritti riservati.</p>
+        <div class="container footer-bottom">
+            <p>&copy; <span data-year>2026</span> Proloco Monasterolo del Castello &middot; Giovani Volontari Monasterolo.</p>
         </div>
     </footer>
 
     <script src="assets/js/script.js"></script>
+    <script>
+        // Il nastro delle locandine scorre all'infinito: duplichiamo le locandine
+        // (copia nascosta agli screen reader e fuori dal Tab) per un loop senza stacchi.
+        (function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const track = document.querySelector('.poster-ribbon-track');
+            if (!track) return;
+            [...track.children].forEach(a => {
+                const clone = a.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                clone.setAttribute('tabindex', '-1');
+                track.appendChild(clone);
+            });
+        })();
+    </script>
 </body>
 
 </html>

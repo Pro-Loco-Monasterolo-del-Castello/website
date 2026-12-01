@@ -4,23 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dettaglio Evento | Proloco Monasterolo del Castello</title>
+    <link rel="icon" href="assets/img/web/logo-proloco.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
+<body class="site">
 
     <header class="navbar">
         <div class="container nav-container">
-            <a href="index.html" class="logo">
-                <img src="assets/img/logo-proloco.png" alt="Logo Proloco Monasterolo del Castello">
-            </a>
-            <nav>
+            <div class="logo-group">
+                <a href="index.html" class="logo">
+                    <img src="assets/img/web/logo-proloco.png" alt="Proloco Monasterolo del Castello - Home" width="160" height="90">
+                </a>
+                <a href="giovani-volontari.html" class="giovani-link">Giovani Volontari</a>
+            </div>
+            <nav aria-label="Menu principale">
                 <ul class="nav-links">
-                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html">Home</a></li>
                     <li><a href="index.html#scopri">Il Borgo</a></li>
                     <li><a href="tutti-eventi.html">Eventi</a></li>
+                    <li><a href="cinema-10-anni.html">Cinema</a></li>
                     <li><a href="index.html#info-point">Info Point</a></li>
-                    <li><a href="index.html#contatti">Contatti</a></li>
+                    <li><a href="#contatti">Contatti</a></li>
                 </ul>
             </nav>
         </div>
@@ -35,21 +43,31 @@
         </div>
     </section>
 
-    <footer id="contatti">
-        <div class="container footer-content">
-            <div class="footer-info">
-                <h3>Proloco Monasterolo del Castello</h3>
-                <p>Valorizziamo il nostro territorio.</p>
+    <footer id="contatti" class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="assets/img/web/logo-proloco.png" alt="Proloco Monasterolo del Castello" width="160" height="90" loading="lazy">
+                <p>Valorizziamo il nostro territorio: arte, cultura e natura sul Lago di Endine.</p>
             </div>
-            <div class="footer-social">
-                <p>Rimani aggiornato:</p>
-                <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" class="social-link wa-link">
-                    <i class="fa-brands fa-whatsapp"></i> Iscriviti al Canale
-                </a>
+            <div>
+                <h3>Esplora</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html#scopri">Il Borgo</a></li>
+                    <li><a href="tutti-eventi.html">Tutti gli eventi</a></li>
+                    <li><a href="visite-castello.html">Visite al Castello</a></li>
+                    <li><a href="giovani-volontari.html">Giovani Volontari</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contatti</h3>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Via Biali, 1 &middot; 24060 Monasterolo del Castello (BG)</li>
+                    <li><a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="wa-link"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Canale WhatsApp</a></li>
+                </ul>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Proloco Monasterolo del Castello. Tutti i diritti riservati.</p>
+        <div class="container footer-bottom">
+            <p>&copy; <span data-year>2026</span> Proloco Monasterolo del Castello. Tutti i diritti riservati.</p>
         </div>
     </footer>
 

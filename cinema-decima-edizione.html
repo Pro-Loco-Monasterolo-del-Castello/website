@@ -596,6 +596,41 @@
                 right: 20px;
             }
         }
+
+        /* Rimando alla pagina dei 10 anni */
+        .dieci-anni-teaser {
+            padding: clamp(56px, 8vw, 96px) 0;
+            background: #070708;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+        }
+        .dieci-anni-teaser-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .dieci-anni-teaser h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--cinema-gold);
+            margin-bottom: 8px;
+        }
+        .dieci-anni-teaser p { color: var(--cinema-text-gray); font-size: 1.08rem; max-width: 560px; }
+        .dieci-anni-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 52px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            background: var(--cinema-gold);
+            color: #111;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform .3s cubic-bezier(.16, 1, .3, 1), background-color .25s ease;
+        }
+        .dieci-anni-btn:hover { transform: translateY(-2px); background: #f0d27a; }
     </style>
 </head>
 <body class="cinema-theme">
@@ -605,7 +640,7 @@
         <div class="container nav-container">
             <div class="logo-group">
                 <a href="index.html" class="logo">
-                    <img src="assets/img/logo-proloco.png" alt="Logo Proloco Monasterolo del Castello">
+                    <img src="assets/img/web/logo-proloco.png" alt="Logo Proloco Monasterolo del Castello">
                 </a>
                 <a href="giovani-volontari.html" class="giovani-link">Giovani Volontari</a>
             </div>
@@ -614,6 +649,7 @@
                     <li><a href="index.html#home">Home</a></li>
                     <li><a href="index.html#scopri">Il Borgo</a></li>
                     <li><a href="tutti-eventi.html">Eventi</a></li>
+                    <li><a href="cinema-10-anni.html">Cinema</a></li>
                     <li><a href="index.html#info-point">Info Point</a></li>
                     <li><a href="#contatti">Contatti</a></li>
                 </ul>
@@ -878,6 +914,17 @@
         </div>
     </section>
 
+    <!-- ============ RIMANDO AI 10 ANNI ============ -->
+    <section class="dieci-anni-teaser">
+        <div class="container dieci-anni-teaser-inner">
+            <div>
+                <h2>Dieci anni di Cinema all'aperto</h2>
+                <p>Dal 2017 a oggi: 38 proiezioni, tutte le locandine e la storia di come il nostro schermo ha girato il paese.</p>
+            </div>
+            <a href="cinema-10-anni.html" class="dieci-anni-btn">Scopri la storia <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
     <!-- FLOATING ACTIONS: MINI-NAVBAR & BACK TO TOP -->
     <div class="floating-actions">
         <a href="#" class="btn-floating" id="btn-back-to-top" title="Torna all'inizio">
@@ -894,7 +941,7 @@
             </div>
             <div class="footer-social">
                 <p>Rimani aggiornato:</p>
-                <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" class="social-link wa-link">
+                <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="social-link wa-link">
                     <i class="fa-brands fa-whatsapp"></i> Iscriviti al Canale
                 </a>
             </div>
@@ -952,16 +999,15 @@
             });
 
             // 3. Smooth scrolling when page is loaded with hash link
+            // Posizione reale nella pagina (offsetTop è relativo al contenitore, non alla pagina)
+            const pageTop = (el) => el.getBoundingClientRect().top + window.scrollY - 140;
+
             if (window.location.hash) {
                 const target = document.querySelector(window.location.hash);
                 if (target) {
-                    setTimeout(() => {
-                        const targetOffset = target.offsetTop - 140; // Offset spacing
-                        window.scrollTo({
-                            top: targetOffset,
-                            behavior: 'smooth'
-                        });
-                    }, 200);
+                    // Aspettiamo il caricamento completo (immagini comprese) per non sbagliare la posizione
+                    const jump = () => window.scrollTo({ top: pageTop(target), behavior: 'instant' });
+                    if (document.readyState === 'complete') jump(); else window.addEventListener('load', jump, { once: true });
                 }
             }
 
@@ -972,9 +1018,8 @@
                     const targetId = this.getAttribute('href');
                     const target = document.querySelector(targetId);
                     if (target) {
-                        const targetOffset = target.offsetTop - 140; // Offset spacing
                         window.scrollTo({
-                            top: targetOffset,
+                            top: pageTop(target),
                             behavior: 'smooth'
                         });
                         // Update hash in URL
@@ -982,6 +1027,7 @@
                     }
                 });
             });
+
         });
     </script>
 </body>

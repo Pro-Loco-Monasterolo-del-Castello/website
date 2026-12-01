@@ -3,26 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proloco Monasterolo del Castello | Arte Cultura Natura</title>
+    <title>Proloco Monasterolo del Castello | Arte, Cultura e Natura sul Lago di Endine</title>
+    <meta name="description" content="Proloco di Monasterolo del Castello (BG): eventi, sagre, visite al Castello, Cinema all'aperto e Info Point sulle rive del Lago di Endine, in Val Cavallina.">
+    <meta name="theme-color" content="#0b2a3c">
+    <meta property="og:title" content="Proloco Monasterolo del Castello">
+    <meta property="og:description" content="Arte, Cultura e Natura sulle rive del Lago di Endine.">
+    <meta property="og:image" content="assets/img/web/hero-lago.jpg">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/img/web/logo-proloco.png">
+    <link rel="preload" as="image" href="assets/img/web/hero-lago-mobile.jpg" media="(max-width: 767px)">
+    <link rel="preload" as="image" href="assets/img/web/hero-lago.jpg" media="(min-width: 768px)">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
+<body class="site home">
 
-    <header class="navbar">
+    <a class="skip-link" href="#scopri">Salta al contenuto</a>
+
+    <header class="navbar navbar-overlay">
         <div class="container nav-container">
             <div class="logo-group">
                 <a href="index.html" class="logo">
-                    <img src="assets/img/logo-proloco.png" alt="Logo Proloco Monasterolo del Castello">
+                    <img src="assets/img/web/logo-proloco.png" alt="Proloco Monasterolo del Castello - Home" width="160" height="90">
                 </a>
                 <a href="giovani-volontari.html" class="giovani-link">Giovani Volontari</a>
             </div>
-            <nav>
+            <nav aria-label="Menu principale">
                 <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
                     <li><a href="#scopri">Il Borgo</a></li>
-                    <li><a href="tutti-eventi.html">Eventi</a></li>
-                    <li><a href="cinema-decima-edizione.html">Cinema</a></li>
+                    <li><a href="#eventi">Eventi</a></li>
+                    <li><a href="#calendario">Calendario</a></li>
+                    <li><a href="cinema-10-anni.html">Cinema</a></li>
                     <li><a href="#info-point">Info Point</a></li>
                     <li><a href="#contatti">Contatti</a></li>
                 </ul>
@@ -30,168 +44,369 @@
         </div>
     </header>
 
-    <section id="home" class="hero">
-        <div class="hero-overlay"></div>
-        <div class="container hero-content">
-            <h1>Benvenuti a Monasterolo del Castello</h1>
-            <p>Arte, Cultura e Natura sulle rive del Lago di Endine.</p>
-            <div class="hero-buttons">
-                <a href="#scopri" class="btn btn-primary">Scopri di più</a>
-                <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" class="btn btn-whatsapp">
-                    <i class="fa-brands fa-whatsapp"></i> Canale WhatsApp
-                </a>
-            </div>
-        </div>
-    </section>
+    <main>
+        <!-- ============ HERO ============ -->
+        <section id="home" class="home-hero">
+            <picture class="home-hero-media">
+                <source media="(max-width: 767px)" srcset="assets/img/web/hero-lago-mobile.jpg">
+                <img src="assets/img/web/hero-lago.jpg" alt="Il Lago di Endine con Monasterolo del Castello e le montagne della Val Cavallina in autunno" width="2200" height="1461" fetchpriority="high">
+            </picture>
+            <div class="home-hero-shade" aria-hidden="true"></div>
 
-    <section id="scopri" class="about-section">
-        <div class="container">
-            <h2>Il Nostro Territorio</h2>
-            <p>La Proloco di Monasterolo del Castello si impegna a valorizzare e promuovere le bellezze del nostro territorio. Immerso in una cornice naturale mozzafiato, potrai ammirare il suggestivo <strong>Lago di Endine</strong>, perfetto per passeggiate rilassanti, ed esplorare i nostri <strong>percorsi naturalistici pedonali</strong> immersi nel verde.</p>
-            <p>Non perderti il ridente <strong>Parco Biali</strong>, ideale per famiglie, l'imponente e storico <strong>Castello di Monasterolo</strong>, e la bellissima <strong>Chiesa di San Salvatore</strong>, tutti tesori di un luogo dove l'arte, la cultura e la natura si fondono in perfetta armonia.</p>
-        </div>
-    </section>
-
-    <!-- EVENTS SECTION (PREVIEW) -->
-    <section id="eventi" class="events-section bg-light">
-        <div class="container">
-            <h2>Prossimi Eventi In Evidenza</h2>
-            <div id="events-container" class="events-grid">
-                <!-- Events populated dynamically qui -->
-            </div>
-            <div style="margin-top: 40px;">
-                <a href="tutti-eventi.html" class="btn btn-primary">Vedi Tutti gli Eventi</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- EVENTI MEMORABILI & RASSEGNE SECTION -->
-    <section id="rassegne" class="memorabili-section bg-white">
-        <div class="container" style="text-align: center;">
-            <div class="section-header text-center" style="text-align: center; margin-bottom: 40px;">
-                <h2 style="color: var(--primary-blue); font-size: 2.4rem; text-align: center;"><i class="fa-solid fa-star" style="color: #f1c40f;"></i> Eventi Memorabili & Rassegne</h2>
-                <p style="color: #666; font-size: 1.1rem; max-width: 700px; margin: 10px auto 0; text-align: center;">Rivivi le grandi rassegne e le manifestazioni storiche che animano il nostro borgo durante l'anno.</p>
+            <div class="container home-hero-content">
+                <p class="eyebrow eyebrow-light"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Val Cavallina &middot; Bergamo</p>
+                <h1>Monasterolo<br><em>del Castello</em></h1>
+                <p class="home-hero-lead">Arte, cultura e natura sulle rive del Lago di Endine. Tradizioni, sagre e un castello medievale da scoprire tutto l'anno.</p>
+                <div class="hero-buttons">
+                    <a href="#eventi" class="btn btn-light">Scopri gli eventi <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                    <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Canale WhatsApp
+                    </a>
+                </div>
             </div>
 
-            <div class="memorabili-grid">
-                <!-- Card 1: Cinema in Piazza 10ª Edizione -->
-                <div class="memorabile-card">
-                    <div class="memorabile-image-wrapper">
-                        <img src="assets/img/cinema/CinemaXed.jpeg" alt="Cinema in Piazza - 10ª Edizione 2026" onerror="this.src='assets/img/Monasterolo.jpg'">
-                        <span class="tag-badge tag-gvm" style="position: absolute; top: 15px; right: 15px; font-size: 0.85rem;">10ª Edizione 2026</span>
+            <div class="container home-hero-facts-wrap">
+                <ul class="home-hero-facts" aria-label="Il borgo in numeri">
+                    <li><strong>365 m</strong><span>s.l.m.</span></li>
+                    <li><strong>2,3 km²</strong><span>Lago di Endine</span></li>
+                    <li><strong>1130</strong><span>prima citazione del Castello</span></li>
+                    <li><strong>50+ anni</strong><span>di Sagra delle Caldarroste</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ PROSSIMO APPUNTAMENTO (dinamico) ============ -->
+        <section class="next-event-band" aria-label="Prossimo appuntamento">
+            <div class="container">
+                <div id="next-event" class="next-event" aria-live="polite">
+                    <div class="next-event-skeleton" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ IL BORGO ============ -->
+        <section id="scopri" class="section section-cream">
+            <div class="container borgo-intro">
+                <div class="borgo-text" data-reveal>
+                    <p class="eyebrow">Il nostro territorio</p>
+                    <h2 class="section-title">Un borgo tra lago,<br>bosco e storia</h2>
+                    <p>Adagiato su una piccola collina morenica sulla sponda orientale del <strong>Lago di Endine</strong>, a circa 30 km da Bergamo, Monasterolo del Castello deve il suo nome a un antico monastero benedettino e al castello che ancora oggi domina il paese.</p>
+                    <p>La Proloco valorizza e promuove questo patrimonio: passeggiate sul lungolago, sentieri immersi nel verde, il <strong>Parco Biali</strong> per le famiglie e un calendario di eventi che anima il paese tutto l'anno.</p>
+                    <a href="#info-point" class="text-link">Pianifica la tua visita <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <figure class="borgo-figure" data-reveal>
+                    <img src="assets/img/web/lago-panorama.jpg" alt="Il campanile di San Salvatore e il borgo affacciati sul Lago di Endine tra i canneti" width="2200" height="814" loading="lazy">
+                    <figcaption>Il campanile di San Salvatore riflesso nel lago</figcaption>
+                </figure>
+            </div>
+
+            <div class="container">
+                <div class="discover-grid">
+                    <article class="discover-card" data-reveal>
+                        <div class="discover-media"><img src="assets/img/web/lago-colle-gallo.jpg" alt="Vista dall'alto del Lago di Endine dal Colle Gallo" width="1400" height="1050" loading="lazy"></div>
+                        <div class="discover-body">
+                            <span class="discover-kicker"><i class="fa-solid fa-water" aria-hidden="true"></i> Natura</span>
+                            <h3>Lago di Endine</h3>
+                            <p>Lago di origine glaciale lungo la Val Cavallina, ideale per passeggiate, canoa, vela e pesca. Nei giorni più freddi si ricopre di ghiaccio.</p>
+                        </div>
+                    </article>
+                    <article class="discover-card" data-reveal>
+                        <div class="discover-media"><img src="assets/img/web/castello-ingresso.jpg" alt="Le mura merlate e il portale gotico del Castello di Monasterolo" width="1200" height="900" loading="lazy"></div>
+                        <div class="discover-body">
+                            <span class="discover-kicker"><i class="fa-solid fa-chess-rook" aria-hidden="true"></i> Storia</span>
+                            <h3>Il Castello</h3>
+                            <p>Citato dal 1130, dimora dei Suardi e poi dei Terzi, restaurato tra il 1937 e il 1945. Portale gotico, corte bassa merlata e giardino.</p>
+                            <a href="visite-castello.html" class="text-link">Visite guidate <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                    <article class="discover-card" data-reveal>
+                        <div class="discover-media"><img src="assets/img/web/chiesa-san-salvatore.jpg" alt="La chiesa parrocchiale di San Salvatore a Monasterolo del Castello" width="900" height="1200" loading="lazy"></div>
+                        <div class="discover-body">
+                            <span class="discover-kicker"><i class="fa-solid fa-church" aria-hidden="true"></i> Arte</span>
+                            <h3>Chiesa di San Salvatore</h3>
+                            <p>Di origine duecentesca e ricostruita nel Settecento, custodisce la <em>Trasfigurazione</em> di Domenico Carpinoni e una Via Crucis in mosaico di Trento Longaretti.</p>
+                        </div>
+                    </article>
+                    <article class="discover-card" data-reveal>
+                        <div class="discover-media"><img src="assets/img/web/borgo-dal-lago.jpg" alt="Il lungolago di Monasterolo con il campanile sullo sfondo" width="1200" height="900" loading="lazy"></div>
+                        <div class="discover-body">
+                            <span class="discover-kicker"><i class="fa-solid fa-tree" aria-hidden="true"></i> Tempo libero</span>
+                            <h3>Parco Biali e lungolago</h3>
+                            <p>Prati, alberi e accesso all'acqua: il luogo perfetto per un picnic in famiglia, una passeggiata al tramonto o il Cinema sotto le stelle.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ EVENTI IN PROGRAMMA (dinamico) ============ -->
+        <section id="eventi" class="section">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">In programma</p>
+                        <h2 class="section-title">Prossimi eventi</h2>
                     </div>
-                    <div class="memorabile-content">
-                        <div class="memorabile-badge"><i class="fa-solid fa-film"></i> Rassegna Estiva GVM</div>
-                        <h3>Cinema in Piazza</h3>
-                        <p>10 anni di grandi emozioni sotto le stelle! Scopri le 4 serate speciali della decima edizione: dalla "Cena da Film" servita in sincrono al brivido in riva al lago e alla grande festa in piazza.</p>
-                        <a href="cinema-decima-edizione.html" class="btn btn-primary" style="margin-top: 15px; display: inline-block;">
-                            <i class="fa-solid fa-clapperboard"></i> Rivivi la 10ª Edizione Cinema
-                        </a>
+                    <a href="tutti-eventi.html" class="btn btn-outline-dark">Archivio completo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div id="events-container" class="events-grid">
+                    <div class="event-card skeleton-card" aria-hidden="true"></div>
+                    <div class="event-card skeleton-card" aria-hidden="true"></div>
+                    <div class="event-card skeleton-card" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TRADIZIONI ============ -->
+        <section id="rassegne" class="section section-navy">
+            <div class="container">
+                <div class="section-head section-head-light" data-reveal>
+                    <div>
+                        <p class="eyebrow eyebrow-light">Eventi memorabili &amp; rassegne</p>
+                        <h2 class="section-title">Le nostre tradizioni</h2>
                     </div>
+                    <p class="section-intro">Le grandi manifestazioni che ogni anno animano il borgo, organizzate dalla Proloco insieme ai Giovani Volontari Monasterolo.</p>
                 </div>
 
-                <!-- Card 2: Sagra del Castoncello -->
-                <div class="memorabile-card">
-                    <div class="memorabile-image-wrapper">
-                        <img src="assets/img/Castoncello.jpg" alt="Sagra del Castoncello" onerror="this.src='assets/img/Monasterolo.jpg'">
-                        <span class="tag-badge tag-proloco" style="position: absolute; top: 15px; right: 15px; font-size: 0.85rem;">Festa del Voto</span>
+                <div class="tradition-grid">
+                    <a href="cinema-10-anni.html" class="tradition-card tradition-card-wide" data-reveal>
+                        <img src="assets/img/web/cinema.jpg" alt="Cinema all'aperto, 10ª edizione" width="1200" height="675" loading="lazy">
+                        <div class="tradition-body">
+                            <span class="tag-badge tag-gvm">10 edizioni &middot; Luglio</span>
+                            <h3>Cinema all'aperto</h3>
+                            <p>Dal 2022 il nostro schermo gira il paese, da Moj al centro fino a Brione: piazze, cortili, ristoranti, il Castello e perfino il lago.</p>
+                            <span class="tradition-cta">Dieci anni di cinema <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </a>
+                    <a href="sagra-del-castoncello.html" class="tradition-card" data-reveal>
+                        <img src="assets/img/Castoncello.jpg" alt="Sagra del Castoncello" width="400" height="300" loading="lazy">
+                        <div class="tradition-body">
+                            <span class="tag-badge tag-proloco">Festa del Voto &middot; 12 Agosto</span>
+                            <h3>Sagra del Castoncello</h3>
+                            <p>L'antica ricetta di pasta ripiena di Monasterolo, la processione e la tombola in piazza.</p>
+                            <span class="tradition-cta">Scopri la sagra <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </a>
+                    <a href="visite-castello.html" class="tradition-card" data-reveal>
+                        <img src="assets/img/web/castello.jpg" alt="Il cortile del Castello di Monasterolo" width="960" height="640" loading="lazy">
+                        <div class="tradition-body">
+                            <span class="tag-badge tag-proloco">Agosto &middot; Ottobre</span>
+                            <h3>Visite al Castello</h3>
+                            <p>Storia, sale e giardino del Castello raccontati dai volontari della Proloco.</p>
+                            <span class="tradition-cta">Prenota una visita <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </a>
+                    <a href="sagra-caldarroste.html" class="tradition-card" data-reveal>
+                        <img src="assets/img/web/caldarroste.jpg" alt="Caldarroste alla Sagra di Monasterolo" width="1200" height="670" loading="lazy">
+                        <div class="tradition-body">
+                            <span class="tag-badge tag-proloco">Ottobre</span>
+                            <h3>Sagra delle Caldarroste</h3>
+                            <p>Da oltre 50 anni: castagne, frittelle di mele, polenta cunsada e musica in piazza.</p>
+                            <span class="tradition-cta">Il programma <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </a>
+                    <a href="piazza-dance.html" class="tradition-card tradition-card-end" data-reveal>
+                        <img src="assets/img/web/piazza-dance.jpg" alt="Piazza Dance a Monasterolo" width="1200" height="1800" loading="lazy">
+                        <div class="tradition-body">
+                            <span class="tag-badge tag-gvm">Un sabato al mese &middot; Estate</span>
+                            <h3>Piazza Dance</h3>
+                            <p>Da maggio ad agosto, un sabato al mese: discoteca a cielo aperto per tutte le età, con food &amp; drinks firmati dai Giovani Volontari.</p>
+                            <span class="tradition-cta">Scopri la serata <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CALENDARIO DELL'ANNO ============ -->
+        <section id="calendario" class="section section-cream">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">Segna le date</p>
+                        <h2 class="section-title">Un anno a Monasterolo</h2>
                     </div>
-                    <div class="memorabile-content">
-                        <div class="memorabile-badge"><i class="fa-solid fa-utensils"></i> Tradizione Gastronomica</div>
-                        <h3>Sagra del Castoncello</h3>
-                        <p>L'iconico appuntamento gastronomico dell'estate a Monasterolo. Scopri l'antica ricetta della pasta ripiena (carne o veggy), la processione e la ricca tombola in piazza.</p>
-                        <a href="sagra-del-castoncello.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">
-                            <i class="fa-solid fa-utensils"></i> Scopri la Sagra del Castoncello
-                        </a>
-                    </div>
+                    <p class="section-intro">Gli appuntamenti fissi del nostro calendario. Le date esatte vengono pubblicate sul canale WhatsApp e in questa pagina.</p>
                 </div>
 
-                <!-- Card 3: Visite al Castello -->
-                <div class="memorabile-card">
-                    <div class="memorabile-image-wrapper">
-                        <img src="assets/img/Castello_alto.webp" alt="Visite al Castello" onerror="this.src='assets/img/Monasterolo.jpg'">
-                        <span class="tag-badge tag-proloco" style="position: absolute; top: 15px; right: 15px; font-size: 0.85rem;">Proloco</span>
-                    </div>
-                    <div class="memorabile-content">
-                        <div class="memorabile-badge"><i class="fa-solid fa-landmark"></i> Storia e Cultura</div>
-                        <h3>Visite al Castello</h3>
-                        <p>Immergiti nella storia e nel fascino del Castello di Monasterolo e del suo splendido giardino guidato dai volontari della Proloco.</p>
-                        <a href="visite-castello.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">
-                            <i class="fa-solid fa-landmark"></i> Scopri le Visite al Castello
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Card 4: Piazza Dance -->
-                <div class="memorabile-card">
-                    <div class="memorabile-image-wrapper">
-                        <img src="assets/img/Cannoni.jpg" alt="Piazza Dance" onerror="this.src='assets/img/Monasterolo.jpg'">
-                        <span class="tag-badge tag-gvm" style="position: absolute; top: 15px; right: 15px; font-size: 0.85rem;">GVM</span>
-                    </div>
-                    <div class="memorabile-content">
-                        <div class="memorabile-badge"><i class="fa-solid fa-music"></i> Musica & Intrattenimento</div>
+                <ol class="year-timeline">
+                    <li class="year-item" data-reveal>
+                        <span class="year-month">Maggio &ndash; Agosto</span>
                         <h3>Piazza Dance</h3>
-                        <p>Una discoteca a cielo aperto per tutte le età! Un evento travolgente firmato dai Giovani Volontari Monasterolo con Flavio DJ, Bar X, Dama Bianca e lo Strinù Blasfemo.</p>
-                        <a href="piazza-dance.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">
-                            <i class="fa-solid fa-music"></i> Scopri Piazza Dance
-                        </a>
+                        <p>Un sabato al mese in piazza, con DJ e food &amp; drinks. Gran finale a Ferragosto.</p>
+                    </li>
+                    <li class="year-item" data-reveal>
+                        <span class="year-month">Fine giugno</span>
+                        <h3>Beach Vollake</h3>
+                        <p>Una settimana di torneo di beach volley al campo del Bar Biali.</p>
+                    </li>
+                    <li class="year-item" data-reveal>
+                        <span class="year-month">Luglio</span>
+                        <h3>Cinema all'aperto</h3>
+                        <p>Quattro serate itineranti, ogni volta in un angolo diverso del paese.</p>
+                    </li>
+                    <li class="year-item" data-reveal>
+                        <span class="year-month">Agosto</span>
+                        <h3>Visite al Castello</h3>
+                        <p>Visite guidate domenicali su prenotazione.</p>
+                    </li>
+                    <li class="year-item" data-reveal>
+                        <span class="year-month">12 Agosto</span>
+                        <h3>Festa del Voto &amp; Castoncello</h3>
+                        <p>Festa di San Cassiano, patrono del paese, con la sagra.</p>
+                    </li>
+                    <li class="year-item" data-reveal>
+                        <span class="year-month">14 Agosto</span>
+                        <h3>Mercatino di Via Loj</h3>
+                        <p>Dal 1988 artigiani, hobbisti e sapori nelle vie del borgo.</p>
+                    </li>
+                    <li class="year-item" data-reveal>
+                        <span class="year-month">Ottobre</span>
+                        <h3>Castello d'autunno &amp; Caldarroste</h3>
+                        <p>Il giardino del Castello nei colori autunnali e la storica sagra.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ GALLERIA ============ -->
+        <section class="section gallery-section" aria-labelledby="gallery-title">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">Cartoline dal borgo</p>
+                        <h2 id="gallery-title" class="section-title">Monasterolo in ogni stagione</h2>
+                    </div>
+                    <div class="gallery-controls">
+                        <button type="button" class="icon-btn" data-gallery="prev" aria-label="Foto precedenti"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                        <button type="button" class="icon-btn" data-gallery="next" aria-label="Foto successive"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+            <div class="gallery-track" tabindex="0" aria-label="Galleria fotografica, scorri orizzontalmente">
+                <figure><img src="assets/img/web/lago-ghiacciato.jpg" alt="Il Lago di Endine ghiacciato in inverno" width="1400" height="933" loading="lazy"><figcaption>Inverno: il lago ghiacciato</figcaption></figure>
+                <figure><img src="assets/img/web/borgo-vista.jpg" alt="Veduta del borgo di Monasterolo del Castello" width="1200" height="900" loading="lazy"><figcaption>Il borgo</figcaption></figure>
+                <figure><img src="assets/img/web/castello-piscina.jpg" alt="Il giardino del Castello di Monasterolo" width="960" height="640" loading="lazy"><figcaption>Il giardino del Castello</figcaption></figure>
+                <figure><img src="assets/img/web/mercatino.jpg" alt="Il Mercatino di Via Loj" width="1400" height="933" loading="lazy"><figcaption>Mercatino di Via Loj</figcaption></figure>
+                <figure><img src="assets/img/web/castello-stanza.jpg" alt="Una sala interna del Castello" width="1200" height="1600" loading="lazy"><figcaption>Le sale del Castello</figcaption></figure>
+                <figure><img src="assets/img/web/caldarroste.jpg" alt="Caldarroste in piazza" width="1200" height="670" loading="lazy"><figcaption>Autunno in piazza</figcaption></figure>
+            </div>
+        </section>
 
-    <!-- INFO POINT SECTION -->
-    <section id="info-point" class="info-section">
-        <div class="container">
-            <div class="info-card">
-                <h2><i class="fa-solid fa-circle-info"></i> Info Point Turistico</h2>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <h3>Indirizzo</h3>
-                            <p>Via Biali, 1, 24060 Monasterolo del Castello (BG)</p>
+        <!-- ============ GIOVANI VOLONTARI ============ -->
+        <section class="section join-section">
+            <div class="container join-card" data-reveal>
+                <img src="assets/img/web/gvm-logo.png" alt="Logo Giovani Volontari Monasterolo" width="160" height="160" loading="lazy">
+                <div class="join-text">
+                    <p class="eyebrow">Fai parte della squadra</p>
+                    <h2 class="section-title">Diventa un Giovane Volontario</h2>
+                    <p>Dietro ogni evento ci sono ragazze e ragazzi che amano il proprio paese. Non serve esperienza: bastano entusiasmo e voglia di stare insieme.</p>
+                </div>
+                <div class="join-actions">
+                    <a href="giovani-volontari.html" class="btn btn-primary">Scopri il gruppo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ INFO POINT + MAPPA ============ -->
+        <section id="info-point" class="section section-cream">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">Info utili</p>
+                        <h2 class="section-title">Info Point turistico</h2>
+                    </div>
+                </div>
+
+                <div class="info-layout">
+                    <div class="info-panel" data-reveal>
+                        <div class="info-status">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span><strong>Attualmente chiuso</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <div>
+                                <h3>Indirizzo</h3>
+                                <p>Via Biali, 1 &middot; 24060 Monasterolo del Castello (BG)</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                            <div>
+                                <h3>Orari nel periodo di apertura</h3>
+                                <ul class="timetable">
+                                    <li><span>Lunedì &ndash; Mercoledì</span> Chiuso</li>
+                                    <li><span>Giovedì &ndash; Sabato</span> 09:00&ndash;12:00 &middot; 15:00&ndash;18:00</li>
+                                    <li><span>Domenica</span> 09:00&ndash;12:30</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-car" aria-hidden="true"></i>
+                            <div>
+                                <h3>Come arrivare</h3>
+                                <p>Circa 30 km da Bergamo lungo la Val Cavallina (SS42), sulla sponda orientale del Lago di Endine.</p>
+                            </div>
+                        </div>
+                        <div class="info-actions">
+                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Biali+1,+24060+Monasterolo+del+Castello+BG" target="_blank" rel="noopener" class="btn btn-primary"><i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Indicazioni stradali</a>
                         </div>
                     </div>
-                    <div class="info-item">
-                        <i class="fa-solid fa-calendar-days"></i>
-                        <div>
-                            <h3>Periodo di Apertura</h3>
-                            <p>ATTUALMENTE CHIUSO</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fa-solid fa-clock"></i>
-                        <div>
-                            <h3>Orari di Apertura</h3>
-                            <ul class="timetable">
-                                <li><span>Lunedì - Mercoledì:</span> Chiuso</li>
-                                <li><span>Giovedì - Sabato:</span> 09:00 - 12:00 | 15:00 - 18:00</li>
-                                <li><span>Domenica:</span> 09:00 - 12:30</li>
-                            </ul>
-                        </div>
+                    <div class="map-frame" data-reveal>
+                        <iframe title="Mappa: Info Point di Monasterolo del Castello, Via Biali 1" src="https://www.google.com/maps?q=Via+Biali+1,+Monasterolo+del+Castello+BG&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer id="contatti">
-        <div class="container footer-content">
-            <div class="footer-info">
-                <h3>Proloco Monasterolo del Castello</h3>
-                <p>Valorizziamo il nostro territorio.</p>
+        <!-- ============ CTA WHATSAPP ============ -->
+        <section class="wa-band">
+            <div class="container wa-band-inner" data-reveal>
+                <div>
+                    <h2>Non perderti il prossimo evento</h2>
+                    <p>Date, programmi e prenotazioni arrivano prima sul nostro canale WhatsApp.</p>
+                </div>
+                <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Iscriviti al canale</a>
             </div>
-            <div class="footer-social">
-                <p>Rimani aggiornato:</p>
-                <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" class="social-link wa-link">
-                    <i class="fa-brands fa-whatsapp"></i> Iscriviti al Canale
-                </a>
+        </section>
+    </main>
+
+    <footer id="contatti" class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="assets/img/web/logo-proloco.png" alt="Proloco Monasterolo del Castello" width="160" height="90" loading="lazy">
+                <p>Valorizziamo il nostro territorio: arte, cultura e natura sul Lago di Endine.</p>
+            </div>
+            <div>
+                <h3>Esplora</h3>
+                <ul class="footer-links">
+                    <li><a href="#scopri">Il Borgo</a></li>
+                    <li><a href="tutti-eventi.html">Tutti gli eventi</a></li>
+                    <li><a href="visite-castello.html">Visite al Castello</a></li>
+                    <li><a href="giovani-volontari.html">Giovani Volontari</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contatti</h3>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Via Biali, 1 &middot; 24060 Monasterolo del Castello (BG)</li>
+                    <li><a href="https://wa.me/393889762514" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Visite Castello: 388 976 2514</a></li>
+                    <li><a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="wa-link"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Canale WhatsApp</a></li>
+                </ul>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Proloco Monasterolo del Castello. Tutti i diritti riservati.</p>
+        <div class="container footer-bottom">
+            <p>&copy; <span data-year>2026</span> Proloco Monasterolo del Castello. Tutti i diritti riservati.</p>
+            <p class="photo-credits">Foto: Mattia Giudici; Wikimedia Commons &mdash;
+                <a href="https://commons.wikimedia.org/wiki/File:Paesaggio_Lago_di_Endine.jpg" target="_blank" rel="noopener">Marcello Savaris</a> (CC BY-SA 4.0),
+                <a href="https://commons.wikimedia.org/wiki/File:Barchetta_nel_lago_di_Endine.jpg" target="_blank" rel="noopener">Marcello Savaris</a> (CC BY-SA 4.0),
+                <a href="https://commons.wikimedia.org/wiki/File:Lago_d%27Endine_dal_Colle_Gallo.jpg" target="_blank" rel="noopener">Dans</a> (CC BY-SA 3.0),
+                <a href="https://commons.wikimedia.org/wiki/File:Monasterolo_castello.jpg" target="_blank" rel="noopener">Ago76</a> (CC BY-SA 3.0),
+                <a href="https://commons.wikimedia.org/wiki/File:Monasterolo_vista.jpg" target="_blank" rel="noopener">Ago76</a> (CC BY-SA 3.0),
+                <a href="https://commons.wikimedia.org/wiki/File:Monasterolo_del_Castello_vista_dal_lago_113.jpg" target="_blank" rel="noopener">Albertomos</a> e
+                <a href="https://commons.wikimedia.org/wiki/File:Monasterolo_del_Castello_chiesa_di_San_Salvatore.jpg" target="_blank" rel="noopener">Albertomos</a> (pubblico dominio).
+            </p>
         </div>
     </footer>
 

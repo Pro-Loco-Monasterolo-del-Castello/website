@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 anni di Cinema all'aperto (2017&ndash;2026) | Giovani Volontari Monasterolo</title>
+    <meta name="description" content="Dieci edizioni e 38 proiezioni: la storia del Cinema all'aperto di Monasterolo del Castello, dal 2017 alla X edizione, con tutte le locandine e i film.">
+    <meta name="theme-color" content="#0a0a0c">
+    <link rel="icon" href="assets/img/web/gvm-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --cinema-dark: #0a0a0c;
+            --cinema-card: #141418;
+            --cinema-gold: #e5c158;
+            --cinema-red: #e50914;
+            --cinema-text-gray: #b3b3b7;
+            --font-display: 'Cinzel', serif;
+            --font-body: 'Outfit', sans-serif;
+        }
+
+        body.cinema-theme {
+            background-color: var(--cinema-dark);
+            color: #ffffff;
+            font-family: var(--font-body);
+        }
+
+        .cinema-theme ::selection { background: var(--cinema-gold); color: #111; }
+        .cinema-theme { scrollbar-color: #3a3a42 var(--cinema-dark); }
+
+        .cinema-theme .navbar {
+            background-color: rgba(10, 10, 12, .95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, .08);
+        }
+        .cinema-theme .navbar .giovani-link { color: var(--cinema-gold); border-left-color: rgba(255, 255, 255, .2); }
+        .cinema-theme .nav-links a { color: #fff; }
+        .cinema-theme .nav-links a:hover { color: var(--cinema-gold); background: rgba(229, 193, 88, .08); }
+        .cinema-theme footer { background: #070708; border-top: 1px solid rgba(255, 255, 255, .06); }
+
+        /* --- HERO --- */
+        .anni-hero {
+            position: relative;
+            padding: calc(var(--nav-h) + clamp(56px, 9vw, 120px)) 0 clamp(56px, 8vw, 96px);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .anni-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background: url('assets/img/web/cinema-storico/cinema-2026.jpg') center 20% / cover no-repeat;
+            opacity: .22;
+            filter: blur(2px) saturate(.8);
+            transform: scale(1.05);
+        }
+
+        .anni-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(180deg, rgba(10, 10, 12, .55), var(--cinema-dark) 92%);
+        }
+
+        .anni-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.6rem, 8vw, 5.6rem);
+            line-height: 1;
+            letter-spacing: -0.01em;
+            margin-bottom: 26px;
+            text-wrap: balance;
+        }
+
+        .anni-hero h1 span { display: block; color: var(--cinema-gold); }
+
+        .anni-lead {
+            max-width: 46em;
+            font-size: clamp(1.08rem, 1.6vw, 1.3rem);
+            line-height: 1.65;
+            color: #d6d6da;
+        }
+
+        .anni-lead + .anni-lead { margin-top: 16px; }
+
+        .anni-facts {
+            margin-top: 36px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .anni-facts li {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(229, 193, 88, .35);
+            color: #f3e3b3;
+            font-weight: 500;
+        }
+
+        .anni-facts strong { color: #fff; }
+
+        /* --- Barra degli anni (fissa sotto la navbar) --- */
+        .anni-nav {
+            position: sticky;
+            top: var(--nav-h);
+            z-index: 50;
+            background: rgba(10, 10, 12, .92);
+            backdrop-filter: blur(10px);
+            border-block: 1px solid rgba(255, 255, 255, .07);
+        }
+
+        .anni-nav ol {
+            list-style: none;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 10px 0;
+        }
+
+        .anni-nav ol::-webkit-scrollbar { display: none; }
+
+        .anni-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 0 14px;
+            border-radius: 999px;
+            color: var(--cinema-text-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            transition: color .2s ease, background-color .2s ease;
+        }
+
+        .anni-nav a:hover,
+        .anni-nav a.is-active { color: #111; background: var(--cinema-gold); }
+
+        .storia-year { scroll-margin-top: calc(var(--nav-h) + 80px); }
+
+        .storia-films li.xmas { border-color: rgba(229, 9, 20, .55); color: #ffc9cc; }
+
+        /* --- Sezioni extra --- */
+        .anni-block {
+            scroll-margin-top: calc(var(--nav-h) + 60px);
+            padding: clamp(72px, 9vw, 120px) 0;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        .anni-block h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.6vw, 3.2rem);
+            line-height: 1.08;
+            margin-bottom: 16px;
+            text-wrap: balance;
+        }
+
+        .anni-block h2 em { font-style: normal; color: var(--cinema-gold); }
+
+        .anni-block > .container > p {
+            color: var(--cinema-text-gray);
+            font-size: 1.08rem;
+            line-height: 1.7;
+            max-width: 62ch;
+            margin-bottom: 36px;
+        }
+
+        .places-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+            gap: 0 32px;
+        }
+
+        .places-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .places-list span { font-weight: 600; }
+        .places-list small { color: var(--cinema-gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+        .filmography {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 28px 24px;
+        }
+
+        .film-year h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(229, 193, 88, .35);
+        }
+
+        .film-year h3 a { color: var(--cinema-gold); text-decoration: none; }
+        .film-year h3 a:hover { color: #fff; }
+
+        .film-year ol { list-style: none; display: grid; gap: 6px; }
+        .film-year li { color: #d6d6da; line-height: 1.4; }
+        .film-year small { color: #ff9aa0; }
+
+        .anni-x {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+            gap: clamp(28px, 5vw, 64px);
+            align-items: center;
+        }
+
+        .anni-x img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+        }
+
+        .anni-x p { color: var(--cinema-text-gray); font-size: 1.08rem; line-height: 1.7; margin-bottom: 26px; max-width: 56ch; }
+
+        .anni-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 52px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            background: var(--cinema-gold);
+            color: #111;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform .3s cubic-bezier(.16, 1, .3, 1), background-color .25s ease;
+        }
+
+        .anni-btn:hover { transform: translateY(-2px); background: #f0d27a; }
+
+        @media (max-width: 1024px) {
+            .filmography { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 760px) {
+            .filmography { grid-template-columns: repeat(2, 1fr); }
+            .anni-x { grid-template-columns: 1fr; }
+            .anni-x img { max-width: 320px; }
+        }
+
+        @media (max-width: 420px) {
+            .filmography { grid-template-columns: 1fr; }
+        }
+
+        /* =================================================================
+           LA NOSTRA STORIA - 10 edizioni come una pellicola
+           ================================================================= */
+        .storia-section {
+            padding: clamp(80px, 10vw, 130px) 0;
+            background:
+                radial-gradient(900px 500px at 10% 0%, rgba(229, 193, 88, .08), transparent 60%),
+                #070708;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        .storia-head {
+            max-width: 760px;
+            margin-bottom: clamp(48px, 7vw, 88px);
+        }
+
+        .storia-head h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 5.4vw, 4rem);
+            line-height: 1.05;
+            color: #fff;
+            margin-bottom: 20px;
+            text-wrap: balance;
+        }
+
+        .storia-head h2 em {
+            font-style: normal;
+            color: var(--cinema-gold);
+        }
+
+        .storia-head p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--cinema-text-gray);
+        }
+
+        /* Il "nastro" verticale con le perforazioni della pellicola */
+        .storia-reel {
+            list-style: none;
+            position: relative;
+            padding-left: 56px;
+        }
+
+        .storia-reel::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 30px;
+            border-radius: 6px;
+            background:
+                repeating-linear-gradient(180deg, transparent 0 8px, #070708 8px 18px, transparent 18px 26px) center / 12px 100% no-repeat,
+                #1d1d22;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+        }
+
+        .storia-year {
+            position: relative;
+            display: grid;
+            grid-template-columns: 150px minmax(0, 340px) minmax(0, 1fr);
+            gap: clamp(20px, 3vw, 44px);
+            align-items: start;
+            padding: clamp(32px, 4vw, 48px) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .07);
+            scroll-margin-top: calc(var(--nav-h) + 80px);
+        }
+
+        .storia-year::before {
+            content: "";
+            position: absolute;
+            left: -47px;
+            top: calc(clamp(32px, 4vw, 48px) + 18px);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--cinema-gold);
+            border: 3px solid #070708;
+            outline: 1px solid rgba(229, 193, 88, .5);
+        }
+
+        .storia-num span {
+            display: block;
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 4.4vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1;
+            color: var(--cinema-gold);
+        }
+
+        .storia-num small {
+            display: block;
+            margin-top: 8px;
+            font-size: .85rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--cinema-text-gray);
+        }
+
+        .storia-poster {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #141418;
+            cursor: zoom-in;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+            transition: transform .5s cubic-bezier(.16, 1, .3, 1), box-shadow .5s ease;
+        }
+
+        .storia-poster img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 460px;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .storia-poster:hover {
+            transform: translateY(-4px) rotate(-.6deg);
+            box-shadow: 0 26px 60px rgba(0, 0, 0, .65);
+        }
+
+        .storia-poster:focus-visible { outline: 3px solid var(--cinema-gold); outline-offset: 4px; }
+
+        .storia-poster-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .storia-poster-row .storia-poster img { max-height: none; aspect-ratio: 9 / 16; }
+
+        .storia-text h3 {
+            font-family: var(--font-body);
+            font-size: clamp(1.5rem, 2.6vw, 2rem);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .storia-text p {
+            color: var(--cinema-text-gray);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            max-width: 60ch;
+        }
+
+        .storia-text p strong { color: #fff; }
+
+        .storia-films {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .storia-films li {
+            font-size: .88rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(229, 193, 88, .3);
+            color: #f3e3b3;
+        }
+
+        .storia-films a { color: inherit; text-decoration: none; }
+        .storia-films a:hover { color: #fff; }
+
+        .storia-year-final .storia-num span {
+            color: #fff;
+        }
+
+        .storia-year-final::before { background: var(--cinema-red); outline-color: rgba(229, 9, 20, .6); }
+
+        .storia-outro {
+            margin-top: 48px;
+            font-family: var(--font-display);
+            font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+            color: var(--cinema-gold);
+            text-align: center;
+        }
+
+        /* Lightbox locandine */
+        .poster-lightbox {
+            border: 0;
+            padding: 0;
+            background: transparent;
+            max-width: min(92vw, 900px);
+            max-height: 92vh;
+            margin: auto;
+            overflow: visible;
+        }
+
+        .poster-lightbox::backdrop {
+            background: rgba(0, 0, 0, .85);
+            backdrop-filter: blur(4px);
+        }
+
+        .poster-lightbox img {
+            display: block;
+            max-width: 100%;
+            max-height: 88vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+        }
+
+        .poster-lightbox-close {
+            position: absolute;
+            top: -18px;
+            right: -18px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--cinema-gold);
+            color: #111;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .storia-year { grid-template-columns: 110px 1fr; }
+            .storia-year .storia-text { grid-column: 2; }
+            .storia-year > .storia-poster,
+            .storia-poster-row { grid-column: 2; max-width: 420px; }
+            .storia-num { grid-row: span 2; }
+        }
+
+        @media (max-width: 640px) {
+            .storia-reel { padding-left: 30px; }
+            .storia-reel::before { width: 14px; background: repeating-linear-gradient(180deg, transparent 0 6px, #070708 6px 12px) center / 6px 100% no-repeat, #1d1d22; }
+            .storia-year::before { left: -24px; width: 10px; height: 10px; }
+            .storia-year { grid-template-columns: 1fr; gap: 16px; }
+            .storia-num { grid-row: auto; display: flex; align-items: baseline; gap: 12px; }
+            .storia-num small { margin-top: 0; }
+            .storia-year .storia-text,
+            .storia-year > .storia-poster,
+            .storia-poster-row { grid-column: 1; }
+            .poster-lightbox-close { top: 8px; right: 8px; }
+        }
+    </style>
+</head>
+<body class="cinema-theme">
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo-group">
+                <a href="index.html" class="logo">
+                    <img src="assets/img/web/logo-proloco.png" alt="Proloco Monasterolo del Castello - Home" width="160" height="90">
+                </a>
+                <a href="giovani-volontari.html" class="giovani-link">Giovani Volontari</a>
+            </div>
+            <nav aria-label="Menu principale">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#scopri">Il Borgo</a></li>
+                    <li><a href="tutti-eventi.html">Eventi</a></li>
+                    <li><a href="cinema-10-anni.html" aria-current="page">Cinema</a></li>
+                    <li><a href="index.html#info-point">Info Point</a></li>
+                    <li><a href="#contatti">Contatti</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="anni-hero">
+            <div class="container">
+                <h1>Dieci anni di <span>Cinema all'aperto</span></h1>
+                <p class="anni-lead">Per noi il Cinema all'aperto non è l'evento più grande dell'anno, ma è l'evento degli eventi: è il seme da cui è nato e cresciuto il gruppo dei Giovani Volontari Monasterolo.</p>
+                <p class="anni-lead">Nel 2017 eravamo ragazzini di 15, 16 anni con un'idea: tre serate di cinema davanti al Municipio, biglietto a 2 euro. Dieci edizioni dopo siamo adulti, il nostro schermo ha girato tutto il paese e la voglia è rimasta quella di allora.</p>
+                <ul class="anni-facts">
+                    <li><strong>10</strong> edizioni estive</li>
+                    <li><strong>38</strong> proiezioni</li>
+                    <li><strong>13</strong> luoghi diversi</li>
+                    <li><strong>2</strong> serate di Natale</li>
+                </ul>
+            </div>
+        </section>
+
+        <nav class="anni-nav" aria-label="Vai a un'edizione">
+            <div class="container">
+                <ol>
+                    <li><a href="#anno-2017">2017</a></li>
+                    <li><a href="#anno-2018">2018</a></li>
+                    <li><a href="#anno-2019">2019</a></li>
+                    <li><a href="#anno-2020">2020</a></li>
+                    <li><a href="#anno-2021">2021</a></li>
+                    <li><a href="#anno-2022">2022</a></li>
+                    <li><a href="#anno-2023">2023</a></li>
+                    <li><a href="#anno-2024">2024</a></li>
+                    <li><a href="#anno-2025">2025</a></li>
+                    <li><a href="#anno-2026">2026</a></li>
+                    <li><a href="#luoghi">Luoghi</a></li>
+                    <li><a href="#film">Tutti i film</a></li>
+                </ol>
+            </div>
+        </nav>
+
+    <!-- ============ LA NOSTRA STORIA: 10 EDIZIONI ============ -->
+    <section id="storia" class="storia-section" aria-labelledby="storia-title">
+        <div class="container">
+            <header class="storia-head">
+                <h2 id="storia-title">Dieci estati, <em>locandina dopo locandina</em></h2>
+                <p>Clicca su una locandina per ingrandirla.</p>
+            </header>
+
+            <ol class="storia-reel">
+                <li class="storia-year" id="anno-2017">
+                    <div class="storia-num"><span>2017</span><small>I edizione</small></div>
+                    <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2017.jpg" aria-label="Ingrandisci la locandina 2017">
+                        <img src="assets/img/web/cinema-storico/cinema-2017.jpg" alt="Locandina Cinema all'aperto 2017" loading="lazy" width="960" height="720">
+                    </button>
+                    <div class="storia-text">
+                        <h3>Si accende il proiettore</h3>
+                        <p>Tre giovedì di luglio nel piazzale del Municipio, inizio alle 21:15. Ingresso 2 euro, carnet da 5 per tutte e tre le serate, prevendita in biblioteca. Con la Proloco e la Biblioteca Comunale nasce il Cinema all'aperto.</p>
+                        <ul class="storia-films"><li>Le Follie dell'Imperatore</li><li>Mamma, ho preso il morbillo</li><li>Alice in Wonderland</li></ul>
+                    </div>
+                </li>
+
+                <li class="storia-year" id="anno-2018">
+                    <div class="storia-num"><span>2018</span><small>II edizione</small></div>
+                    <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2018.jpg" aria-label="Ingrandisci la locandina 2018">
+                        <img src="assets/img/web/cinema-storico/cinema-2018.jpg" alt="Locandina Cinema all'aperto 2018" loading="lazy" width="960" height="543">
+                    </button>
+                    <div class="storia-text">
+                        <h3>Squadra che vince&hellip;</h3>
+                        <p>Stesso piazzale, stesso prezzo, stessa voglia: la formula funziona e si replica. Tre serate "per grandi e piccini", dall'animazione Disney a Checco Zalone.</p>
+                        <ul class="storia-films"><li>Big Hero 6</li><li>Quo vado?</li><li>L'incredibile vita di Timothy Green</li></ul>
+                    </div>
+                </li>
+
+                <li class="storia-year" id="anno-2019">
+                    <div class="storia-num"><span>2019</span><small>III edizione</small></div>
+                    <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2019.jpg" aria-label="Ingrandisci la locandina 2019">
+                        <img src="assets/img/web/cinema-storico/cinema-2019.jpg" alt="Locandina Cinema all'aperto 2019" loading="lazy" width="900" height="900">
+                    </button>
+                    <div class="storia-text">
+                        <h3>Ogni sera una sorpresa</h3>
+                        <p>Il successo si conferma e il giovedì di luglio diventa ufficialmente la serata del cinema. La promessa sulla locandina era chiara: "ogni sera ci sarà una sorpresa speciale".</p>
+                        <ul class="storia-films"><li>Coco</li><li>L'ora legale</li><li>I sogni segreti di Walter Mitty</li></ul>
+                    </div>
+                </li>
+
+                <li class="storia-year" id="anno-2020">
+                    <div class="storia-num"><span>2020</span><small>IV edizione</small></div>
+                    <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2020.jpg" aria-label="Ingrandisci la locandina 2020">
+                        <img src="assets/img/web/cinema-storico/cinema-2020.jpg" alt="Locandina Cinema all'aperto 2020" loading="lazy" width="900" height="506">
+                    </button>
+                    <div class="storia-text">
+                        <h3>L'estate delle mascherine</h3>
+                        <p>L'anno più difficile, e il cinema non si ferma: mascherine e regole anti-Covid, sempre in piazza Papa Giovanni XXIII davanti al Municipio. Tra il 2019 e il 2020 il nostro gruppo si dà un nome e un logo: questa è la prima locandina firmata <strong>Giovani Volontari Monasterolo</strong>.</p>
+                        <ul class="storia-films"><li>Oceania</li><li>Now You See Me</li><li>Il GGG</li></ul>
+                    </div>
+                </li>
+
+                <li class="storia-year storia-year-multi" id="anno-2021">
+                    <div class="storia-num"><span>2021</span><small>V edizione</small></div>
+                    <div class="storia-poster-row">
+                        <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2021-1.jpg" aria-label="Ingrandisci la locandina 2021: Alla ricerca di Nemo"><img src="assets/img/web/cinema-storico/cinema-2021-1.jpg" alt="Locandina 2021: Alla ricerca di Nemo" loading="lazy" width="640" height="1136"></button>
+                        <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2021-2.jpg" aria-label="Ingrandisci la locandina 2021: Bohemian Rhapsody"><img src="assets/img/web/cinema-storico/cinema-2021-2.jpg" alt="Locandina 2021: Bohemian Rhapsody" loading="lazy" width="640" height="1136"></button>
+                        <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2021-3.jpg" aria-label="Ingrandisci la locandina 2021: Un'impresa da Dio"><img src="assets/img/web/cinema-storico/cinema-2021-3.jpg" alt="Locandina 2021: Un'impresa da Dio" loading="lazy" width="640" height="1136"></button>
+                        <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2021-4.jpg" aria-label="Ingrandisci la locandina 2021: Il grande e potente Oz"><img src="assets/img/web/cinema-storico/cinema-2021-4.jpg" alt="Locandina 2021: Il grande e potente Oz" loading="lazy" width="640" height="1136"></button>
+                    </div>
+                    <div class="storia-text">
+                        <h3>Cinque anni, quattro serate</h3>
+                        <p>Per festeggiare i primi cinque anni le serate passano da tre a quattro, ognuna con la sua locandina verticale pensata per le storie sui social. Tre mercoledì di luglio e un gran finale domenica 8 agosto, sempre in piazza Papa Giovanni XXIII.</p>
+                        <ul class="storia-films"><li>Alla ricerca di Nemo</li><li>Bohemian Rhapsody</li><li>Un'impresa da Dio</li><li>Il grande e potente Oz</li></ul>
+                    </div>
+                </li>
+
+                <li class="storia-year" id="anno-2022">
+                    <div class="storia-num"><span>2022</span><small>VI edizione</small></div>
+                    <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2022.jpg" aria-label="Ingrandisci la locandina 2022">
+                        <img src="assets/img/web/cinema-storico/cinema-2022.jpg" alt="Locandina Cinema all'aperto 2022" loading="lazy" width="900" height="1600">
+                    </button>
+                    <div class="storia-text">
+                        <h3>Il cinema si mette in viaggio</h3>
+                        <p>La svolta: da evento fisso in piazza a cinema <strong>itinerante</strong>, per avvicinarci a chi vive in ogni zona del paese, da Moj al centro fino a Brione. Il cortile dell'ex casa di riposo, il Parco Brione, il piazzale del Comune e il Bar Pergola a San Felice. E se piove, tutti nell'auditorium delle ex scuole elementari.</p>
+                        <ul class="storia-films"><li>Jojo Rabbit</li><li>Dolittle</li><li>Inside Out</li><li>Bad Guys</li></ul>
+                    </div>
+                </li>
+
+                <li class="storia-year" id="anno-2023">
+                    <div class="storia-num"><span>2023</span><small>VII edizione</small></div>
+                    <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2023.jpg" aria-label="Ingrandisci la locandina 2023">
+                        <img src="assets/img/web/cinema-storico/cinema-2023.jpg" alt="Locandina Cinema all'aperto 2023" loading="lazy" width="900" height="900">
+                    </button>
+                    <div class="storia-text">
+                        <h3>Portatevi una coperta</h3>
+                        <p>Si parte già a fine giugno, e il cinema entra nei locali del paese: il Ristorante Castello 977, la piazza, il Pergola Bar. Sulla locandina l'avviso diventato tradizione: "portare coperta su cui sedersi".</p>
+                        <ul class="storia-films"><li>Ritorno al Bosco dei 100 Acri</li><li>Una notte al museo</li><li>Up</li><li>Assassinio sull'Orient Express</li></ul>
+                    </div>
+                </li>
+
+                <li class="storia-year" id="anno-2024">
+                    <div class="storia-num"><span>2024</span><small>VIII edizione</small></div>
+                    <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2024.jpg" aria-label="Ingrandisci la locandina 2024">
+                        <img src="assets/img/web/cinema-storico/cinema-2024.jpg" alt="Locandina Cinema all'aperto 2024" loading="lazy" width="900" height="900">
+                    </button>
+                    <div class="storia-text">
+                        <h3>Pizza + film</h3>
+                        <p>Ogni giovedì dal 4 al 25 luglio: dall'agriturismo La Valle del Grino alla Casa del Pescatore, fino al Castello 977 con la proposta pizza e film. A fine anno arriva una novità: il <strong>cinema di Natale</strong> con il Centro Ricreativo Invernale, con <em>Le 5 leggende</em> per bambini e ragazzi.</p>
+                        <ul class="storia-films"><li>Spirit &ndash; Cavallo selvaggio</li><li>Ratatouille</li><li>Cado dalle nubi</li><li>Grand Budapest Hotel</li><li class="xmas">Le 5 leggende &middot; Natale</li></ul>
+                    </div>
+                </li>
+
+                <li class="storia-year" id="anno-2025">
+                    <div class="storia-num"><span>2025</span><small>IX edizione</small></div>
+                    <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2025.jpg" aria-label="Ingrandisci la locandina 2025">
+                        <img src="assets/img/web/cinema-storico/cinema-2025.jpg" alt="Locandina Cinema all'aperto 2025" loading="lazy" width="900" height="1126">
+                    </button>
+                    <div class="storia-text">
+                        <h3>Sotto la luna</h3>
+                        <p>Quattro serate tra il prato dell'ex scuola primaria in via Biali, la Valle del Grino, il Pergola Bar a Moj e il Ristorante La Fonte. Bevande e snack tutte le sere e, a Natale, il bis con il Centro Ricreativo Invernale.</p>
+                        <ul class="storia-films"><li>Prendi il volo</li><li>Monsters &amp; Co.</li><li>Insospettabili sospetti</li><li>Assassinio a Venezia</li><li class="xmas">Nightmare Before Christmas &middot; Natale</li></ul>
+                    </div>
+                </li>
+
+                <li class="storia-year storia-year-final" id="anno-2026">
+                    <div class="storia-num"><span>2026</span><small>X edizione</small></div>
+                    <button type="button" class="storia-poster" data-full="assets/img/web/cinema-storico/cinema-2026.jpg" aria-label="Ingrandisci la locandina 2026">
+                        <img src="assets/img/web/cinema-storico/cinema-2026.jpg" alt="Locandina Cinema all'aperto 2026, X edizione" loading="lazy" width="900" height="1125">
+                    </button>
+                    <div class="storia-text">
+                        <h3>Ritorno alle origini</h3>
+                        <p>Quattro date in contesti immersivi. I piatti della <em>Cena perfetta</em> serviti in sincrono con le scene, grazie al ristorante Bolen; <em>La Bella e la Bestia</em> nel cortile del Castello; <em>Lo Squalo</em> con il telo montato dentro al lago, a filo d'acqua, e il pubblico a riva nel Parco Biali. E per chiudere il cerchio, in Piazza IV Novembre, <strong>Le Follie dell'Imperatore</strong>: lo stesso film della primissima sera del 2017. Una partecipazione senza precedenti.</p>
+                        <ul class="storia-films"><li><a href="cinema-decima-edizione.html#cena-perfetta">La cena perfetta</a></li><li><a href="cinema-decima-edizione.html#bella-bestia">La Bella e la Bestia</a></li><li><a href="cinema-decima-edizione.html#lo-squalo">Lo Squalo</a></li><li><a href="cinema-decima-edizione.html#follie-imperatore">Le Follie dell'Imperatore</a></li></ul>
+                    </div>
+                </li>
+            </ol>
+
+            <p class="storia-outro">Con 38 proiezioni in tasca, vediamo cosa ci riserverà l'estate 2027!</p>
+        </div>
+    </section>
+
+    <dialog class="poster-lightbox" id="poster-lightbox" aria-label="Locandina ingrandita">
+        <button type="button" class="poster-lightbox-close" aria-label="Chiudi"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </dialog>
+
+
+        <section id="luoghi" class="anni-block">
+            <div class="container">
+                <h2>Uno schermo che <em>gira il paese</em></h2>
+                <p>Fino al 2021 il cinema si faceva sempre in piazza Papa Giovanni XXIII, davanti al Municipio. Dal 2022 abbiamo deciso di portarlo noi dalle persone, nelle varie zone del territorio: da Moj al centro, fino a Brione. Questi sono i posti in cui abbiamo acceso il proiettore.</p>
+                <ul class="places-list">
+                    <li><span>Piazza Papa Giovanni XXIII &middot; Municipio</span><small>2017&ndash;2024</small></li>
+                    <li><span>Cortile ex casa di riposo</span><small>2022, 2023</small></li>
+                    <li><span>Parco Brione</span><small>2022</small></li>
+                    <li><span>Bar Pergola &middot; San Felice, Moj</span><small>2022, 2023, 2025</small></li>
+                    <li><span>Ristorante Castello 977</span><small>2023, 2024</small></li>
+                    <li><span>Agriturismo La Valle del Grino</span><small>2024, 2025</small></li>
+                    <li><span>Ristorante Casa del Pescatore</span><small>2024</small></li>
+                    <li><span>Prato ex scuola primaria, via Biali</span><small>2025</small></li>
+                    <li><span>Ristorante La Fonte</span><small>2025</small></li>
+                    <li><span>Ristorante Bolen</span><small>2026</small></li>
+                    <li><span>Cortile del Castello</span><small>2026</small></li>
+                    <li><span>Il lago, dal Parco Biali</span><small>2026</small></li>
+                    <li><span>Piazza IV Novembre</span><small>2026</small></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="film" class="anni-block">
+            <div class="container">
+                <h2>Tutti i <em>38 film</em></h2>
+                <p>L'elenco completo delle proiezioni, edizione per edizione, compreso il cinema di Natale organizzato con il Centro Ricreativo Invernale.</p>
+                <div class="filmography">
+                <div class="film-year"><h3><a href="#anno-2017">2017</a></h3><ol><li>Le Follie dell'Imperatore</li><li>Mamma, ho preso il morbillo</li><li>Alice in Wonderland</li></ol></div>
+                <div class="film-year"><h3><a href="#anno-2018">2018</a></h3><ol><li>Big Hero 6</li><li>Quo vado?</li><li>L'incredibile vita di Timothy Green</li></ol></div>
+                <div class="film-year"><h3><a href="#anno-2019">2019</a></h3><ol><li>Coco</li><li>L'ora legale</li><li>I sogni segreti di Walter Mitty</li></ol></div>
+                <div class="film-year"><h3><a href="#anno-2020">2020</a></h3><ol><li>Oceania</li><li>Now You See Me &ndash; I maghi del crimine</li><li>Il GGG &ndash; Il grande gigante gentile</li></ol></div>
+                <div class="film-year"><h3><a href="#anno-2021">2021</a></h3><ol><li>Alla ricerca di Nemo</li><li>Bohemian Rhapsody</li><li>Un'impresa da Dio</li><li>Il grande e potente Oz</li></ol></div>
+                <div class="film-year"><h3><a href="#anno-2022">2022</a></h3><ol><li>Jojo Rabbit</li><li>Dolittle</li><li>Inside Out</li><li>Bad Guys &ndash; Troppo cattivi</li></ol></div>
+                <div class="film-year"><h3><a href="#anno-2023">2023</a></h3><ol><li>Ritorno al Bosco dei 100 Acri</li><li>Una notte al museo</li><li>Up</li><li>Assassinio sull'Orient Express</li></ol></div>
+                <div class="film-year"><h3><a href="#anno-2024">2024</a></h3><ol><li>Spirit &ndash; Cavallo selvaggio</li><li>Ratatouille</li><li>Cado dalle nubi</li><li>Grand Budapest Hotel</li><li>Le 5 leggende <small>(Natale)</small></li></ol></div>
+                <div class="film-year"><h3><a href="#anno-2025">2025</a></h3><ol><li>Prendi il volo</li><li>Monsters &amp; Co.</li><li>Insospettabili sospetti</li><li>Assassinio a Venezia</li><li>Nightmare Before Christmas <small>(Natale)</small></li></ol></div>
+                <div class="film-year"><h3><a href="#anno-2026">2026</a></h3><ol><li>La cena perfetta</li><li>La Bella e la Bestia</li><li>Lo Squalo</li><li>Le Follie dell'Imperatore</li></ol></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="anni-block">
+            <div class="container anni-x">
+                <img src="assets/img/web/cinema-storico/cinema-2026.jpg" alt="Locandina della X edizione del Cinema all'aperto" width="900" height="1125" loading="lazy">
+                <div>
+                    <h2>Rivivi la <em>X edizione</em></h2>
+                    <p>La cena da film, la serata nel cortile del Castello, lo schermo dentro al lago e il ritorno alle origini in Piazza IV Novembre: le quattro serate della decima edizione, una per una.</p>
+                    <a href="cinema-decima-edizione.html" class="anni-btn">Le 4 serate del 2026 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contatti" class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="assets/img/web/logo-proloco.png" alt="Proloco Monasterolo del Castello" width="160" height="90" loading="lazy">
+                <p>Valorizziamo il nostro territorio: arte, cultura e natura sul Lago di Endine.</p>
+            </div>
+            <div>
+                <h3>Esplora</h3>
+                <ul class="footer-links">
+                    <li><a href="giovani-volontari.html">Giovani Volontari</a></li>
+                    <li><a href="cinema-decima-edizione.html">X edizione</a></li>
+                    <li><a href="tutti-eventi.html">Tutti gli eventi</a></li>
+                    <li><a href="piazza-dance.html">Piazza Dance</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contatti</h3>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Via Biali, 1 &middot; 24060 Monasterolo del Castello (BG)</li>
+                    <li><a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="wa-link"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Canale WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; <span data-year>2026</span> Proloco Monasterolo del Castello &middot; Giovani Volontari Monasterolo.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Arrivando con un link a un anno (es. #anno-2022) saltiamo subito lì, a pagina caricata
+            if (location.hash) {
+                const target = document.querySelector(location.hash);
+                if (target) {
+                    const jump = () => target.scrollIntoView({ behavior: 'instant' });
+                    if (document.readyState === 'complete') jump(); else window.addEventListener('load', jump, { once: true });
+                }
+            }
+            // 4. Lightbox delle locandine della storia (10 edizioni)
+            const lightbox = document.getElementById('poster-lightbox');
+            if (lightbox && typeof lightbox.showModal === 'function') {
+                const lbImg = document.createElement('img');
+                lightbox.appendChild(lbImg);
+                document.querySelectorAll('.storia-poster').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const img = btn.querySelector('img');
+                        lbImg.src = btn.dataset.full;
+                        lbImg.alt = img ? img.alt : '';
+                        lightbox.showModal();
+                    });
+                });
+                lightbox.querySelector('.poster-lightbox-close').addEventListener('click', () => lightbox.close());
+                // Clic fuori dall'immagine = chiudi
+                lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+            }
+
+            // Evidenzia nella barra l'anno che si sta guardando
+            const yearLinks = [...document.querySelectorAll('.anni-nav a')];
+            const targets = yearLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+            if ('IntersectionObserver' in window) {
+                const spy = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        yearLinks.forEach(a => {
+                            const on = a.getAttribute('href') === '#' + entry.target.id;
+                            a.classList.toggle('is-active', on);
+                            if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+                        });
+                    });
+                }, { rootMargin: '-40% 0px -55% 0px' });
+                targets.forEach(t => spy.observe(t));
+            }
+        });
+    </script>
+</body>
+</html>
