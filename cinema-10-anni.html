@@ -112,12 +112,12 @@
             position: sticky;
             top: var(--nav-h);
             z-index: 50;
-            background: rgba(10, 10, 12, .92);
-            backdrop-filter: blur(10px);
+            background: #0c0c0f;
             border-block: 1px solid rgba(255, 255, 255, .07);
         }
 
         .anni-nav ol {
+            position: relative;   /* così offsetLeft dei link è misurato dentro la barra */
             list-style: none;
             display: flex;
             gap: 6px;
@@ -783,6 +783,8 @@
                 <ul class="footer-links">
                     <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Via Biali, 1 &middot; 24060 Monasterolo del Castello (BG)</li>
                     <li><a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="wa-link"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Canale WhatsApp</a></li>
+                    <li><a href="https://www.facebook.com/proloco.monasterolo" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</a></li>
+                    <li><a href="https://www.instagram.com/prolocomonasterolodelcastello" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram Proloco</a></li>
                 </ul>
             </div>
         </div>
@@ -830,7 +832,12 @@
                         yearLinks.forEach(a => {
                             const on = a.getAttribute('href') === '#' + entry.target.id;
                             a.classList.toggle('is-active', on);
-                            if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+                            // Centriamo l'anno attivo spostando SOLO la barra orizzontale:
+                            // scrollIntoView muoverebbe anche la pagina e "frenerebbe" lo scorrimento.
+                            if (on) {
+                                const bar = a.closest('ol');
+                                bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+                            }
                         });
                     });
                 }, { rootMargin: '-40% 0px -55% 0px' });

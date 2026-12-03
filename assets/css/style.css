@@ -1192,6 +1192,61 @@ a {
 }
 
 /* =======================================================================
+   HOME - 50 ANNI DI PROLOCO (fiaccolata sul lago ghiacciato, 2019)
+   ======================================================================= */
+.anniversary-section {
+    background: radial-gradient(900px 500px at 20% 0%, rgba(244, 138, 60, .18), transparent 60%), #070D14;
+    color: #fff;
+}
+
+.anniversary-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+}
+
+.anniversary-main img,
+.anniversary-strip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+
+.anniversary-main img { aspect-ratio: 3 / 2; }
+
+.anniversary-text .section-title { color: #fff; margin-bottom: 16px; }
+
+.anniversary-text p {
+    color: rgba(255, 255, 255, .82);
+    font-size: 1.06rem;
+    line-height: 1.7;
+}
+
+.anniversary-source { margin-top: 14px; font-size: .88rem !important; color: rgba(255, 255, 255, .6) !important; }
+.anniversary-source a { color: #F6D58E; }
+
+.anniversary-strip {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.anniversary-strip figure { aspect-ratio: 3 / 2; }
+
+@media (max-width: 860px) {
+    .anniversary-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+    .anniversary-strip { grid-template-columns: 1fr 1fr; }
+    .anniversary-strip figure:last-child { grid-column: 1 / -1; }
+}
+
+/* =======================================================================
    HOME - GALLERIA
    ======================================================================= */
 .gallery-section {

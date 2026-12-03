@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beach Vollake: il torneo di beach volley sul Lago di Endine | Giovani Volontari Monasterolo</title>
+    <meta name="description" content="Beach Vollake, il torneo di beach volley 4x4 misto dei Giovani Volontari Monasterolo al Parco Biali: tutte le edizioni dal 2022, le locandine e l'albo d'oro.">
+    <meta name="theme-color" content="#1446A0">
+    <link rel="icon" href="assets/img/web/gvm-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Colori presi dalle locandine: tramonto rosa-arancio, blu "Vollake", giallo pallone */
+        :root {
+            --bv-blue: #1446A0;
+            --bv-blue-dark: #0C2E6E;
+            --bv-pink: #E5338F;
+            --bv-orange: #F48A5B;
+            --bv-yellow: #FFD54A;
+            --bv-sand: #FFF6EA;
+            --bv-sand-2: #FBE7CF;
+            --bv-ink: #14203A;
+            --bv-muted: #4D5772;
+            --font-bv: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+            --ease-out: cubic-bezier(.16, 1, .3, 1);
+        }
+
+        body.beach-theme {
+            background: var(--bv-sand);
+            color: var(--bv-ink);
+            font-family: var(--font-bv);
+        }
+
+        .beach-theme ::selection { background: var(--bv-pink); color: #fff; }
+
+        .beach-theme h1, .beach-theme h2, .beach-theme h3 {
+            font-family: var(--font-bv);
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+            text-wrap: balance;
+        }
+
+        /* --- HERO al tramonto --- */
+        .bv-hero {
+            position: relative;
+            padding: calc(var(--nav-h) + clamp(56px, 9vw, 112px)) 0 clamp(64px, 9vw, 120px);
+            background: linear-gradient(160deg, #EE3FA8 0%, #F86F8B 38%, #F9A066 70%, #FCD56B 100%);
+            color: #fff;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* il sole a strisce delle locandine */
+        .bv-hero::before {
+            content: "";
+            position: absolute;
+            right: -8vw;
+            bottom: -18vw;
+            width: min(70vw, 760px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            z-index: -1;
+            background:
+                repeating-linear-gradient(180deg, rgba(255, 255, 255, .0) 0 26px, rgba(238, 63, 168, .28) 26px 34px),
+                radial-gradient(circle at 50% 40%, #FFE08A, #FBB36A 70%);
+            opacity: .55;
+        }
+
+        .bv-hero h1 {
+            font-size: clamp(3.4rem, 11vw, 8rem);
+            font-weight: 900;
+            line-height: .9;
+            margin-bottom: 22px;
+            color: #fff;
+            text-shadow: 0 6px 0 var(--bv-blue);
+        }
+
+        .bv-hero h1 small {
+            display: block;
+            font-size: .32em;
+            font-weight: 600;
+            letter-spacing: .02em;
+            text-shadow: none;
+            margin-bottom: 8px;
+        }
+
+        .bv-lead {
+            max-width: 38em;
+            font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+            line-height: 1.6;
+            color: #fff;
+            margin-bottom: 28px;
+        }
+
+        .bv-chips {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .bv-chips li {
+            background: rgba(20, 70, 160, .88);
+            color: #fff;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 999px;
+        }
+
+        .bv-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .bv-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 52px;
+            padding: 14px 26px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform .3s var(--ease-out), background-color .25s ease, color .25s ease;
+        }
+
+        .bv-btn:hover { transform: translateY(-2px); }
+        .bv-btn-blue { background: var(--bv-blue); color: #fff; }
+        .bv-btn-blue:hover { background: var(--bv-blue-dark); }
+        .bv-btn-white { background: #fff; color: var(--bv-blue); }
+        .bv-btn-white:hover { background: var(--bv-sand); }
+
+        /* --- Sezioni --- */
+        .bv-section { padding: clamp(72px, 9vw, 120px) 0; }
+        .bv-section-alt { background: #fff; }
+
+        .bv-section h2 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            color: var(--bv-blue);
+            margin-bottom: 14px;
+        }
+
+        .bv-intro {
+            color: var(--bv-muted);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 62ch;
+            margin-bottom: 40px;
+        }
+
+        .bv-years {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 40px;
+        }
+
+        .bv-years a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 18px;
+            border-radius: 999px;
+            border: 2px solid var(--bv-blue);
+            color: var(--bv-blue);
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color .2s ease, color .2s ease;
+        }
+
+        .bv-years a:hover { background: var(--bv-blue); color: #fff; }
+
+        /* --- Edizioni --- */
+        .bv-edition {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+            gap: clamp(24px, 4vw, 56px);
+            align-items: start;
+            padding: clamp(36px, 5vw, 56px) 0;
+            border-top: 2px dashed rgba(20, 70, 160, .18);
+            scroll-margin-top: calc(var(--nav-h) + 24px);
+        }
+
+        .bv-posters {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .bv-posters .bv-poster:first-child { grid-column: 1 / -1; }
+
+        .bv-poster {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--bv-sand-2);
+            cursor: zoom-in;
+            box-shadow: 0 14px 30px rgba(20, 32, 58, .16);
+            transition: transform .45s var(--ease-out), box-shadow .45s ease;
+        }
+
+        .bv-poster:hover { transform: translateY(-4px) rotate(-.5deg); box-shadow: 0 22px 44px rgba(20, 32, 58, .22); }
+        .bv-poster:focus-visible { outline: 3px solid var(--bv-pink); outline-offset: 4px; }
+        .bv-poster img { display: block; width: 100%; height: auto; }
+
+        .bv-poster-missing {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 1;
+            border-radius: 14px;
+            border: 2px dashed rgba(20, 70, 160, .3);
+            color: var(--bv-muted);
+            text-align: center;
+            padding: 24px;
+            font-weight: 500;
+        }
+
+        .bv-poster-missing i { display: block; font-size: 2rem; color: var(--bv-blue); margin-bottom: 10px; }
+
+        .bv-ed-head {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            margin-bottom: 6px;
+        }
+
+        .bv-ed-year {
+            font-size: clamp(2.6rem, 5vw, 3.6rem);
+            font-weight: 900;
+            color: var(--bv-pink);
+            line-height: 1;
+        }
+
+        .bv-ed-num {
+            font-weight: 700;
+            color: var(--bv-blue);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            font-size: .9rem;
+        }
+
+        .bv-edition h3 {
+            font-size: clamp(1.5rem, 2.6vw, 2rem);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .bv-edition p {
+            color: var(--bv-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            max-width: 60ch;
+            margin-bottom: 18px;
+        }
+
+        .bv-facts {
+            list-style: none;
+            display: grid;
+            gap: 0;
+            border-top: 1px solid rgba(20, 32, 58, .1);
+        }
+
+        .bv-facts li {
+            display: grid;
+            grid-template-columns: 26px 1fr;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(20, 32, 58, .1);
+            line-height: 1.5;
+        }
+
+        .bv-facts i { color: var(--bv-pink); margin-top: 4px; }
+
+        .bv-charity {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            background: #FFE6F2;
+            color: #8C1554;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 999px;
+        }
+
+        .bv-podium-inline {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .bv-podium-inline li {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: var(--bv-sand-2);
+            font-weight: 600;
+        }
+
+        .bv-podium-inline li:first-child { background: var(--bv-yellow); }
+
+        .bv-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            min-height: 44px;
+            font-weight: 700;
+            color: var(--bv-blue);
+            text-decoration: none;
+        }
+
+        .bv-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+        /* --- Albo d'oro --- */
+        .bv-table-wrap { overflow-x: auto; }
+
+        .bv-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 640px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .bv-table th, .bv-table td {
+            text-align: left;
+            padding: 16px 14px;
+            border-bottom: 1px solid rgba(20, 32, 58, .1);
+        }
+
+        .bv-table thead th {
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--bv-muted);
+        }
+
+        .bv-table tbody th { font-weight: 800; color: var(--bv-blue); white-space: nowrap; }
+        .bv-table .gold { font-weight: 700; }
+        .bv-table .gold i { color: #D4A017; margin-right: 6px; }
+        .bv-table .tbd { color: #8A8FA0; font-style: italic; }
+
+        .bv-note { margin-top: 16px; color: var(--bv-muted); }
+
+        /* --- Grazie --- */
+        .bv-thanks {
+            display: grid;
+            grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+            gap: 32px;
+            align-items: center;
+            background: var(--bv-blue);
+            color: #fff;
+            border-radius: 28px;
+            padding: clamp(32px, 5vw, 64px);
+        }
+
+        .bv-thanks h2 { color: #fff; }
+        .bv-thanks p { color: #DCE6FA; font-size: 1.08rem; line-height: 1.7; max-width: 56ch; }
+        .bv-thanks .bv-actions { justify-content: flex-end; }
+
+        /* Lightbox */
+        .poster-lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 900px); max-height: 92vh; margin: auto; overflow: visible; }
+        .poster-lightbox::backdrop { background: rgba(12, 20, 40, .85); }
+        .poster-lightbox img { display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; border-radius: 12px; }
+        .poster-lightbox-close {
+            position: absolute; top: -18px; right: -18px; width: 46px; height: 46px; border-radius: 50%; border: 0;
+            background: var(--bv-yellow); color: var(--bv-ink); font-size: 1.2rem; cursor: pointer;
+        }
+
+        @media (max-width: 860px) {
+            .bv-edition, .bv-thanks { grid-template-columns: 1fr; }
+            .bv-posters { max-width: 480px; }
+            .bv-thanks .bv-actions { justify-content: flex-start; }
+        }
+
+        @media (max-width: 640px) {
+            .bv-actions .bv-btn { flex: 1 1 100%; justify-content: center; }
+            .poster-lightbox-close { top: 8px; right: 8px; }
+        }
+    </style>
+</head>
+<body class="beach-theme">
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo-group">
+                <a href="index.html" class="logo">
+                    <img src="assets/img/web/logo-proloco.png" alt="Proloco Monasterolo del Castello - Home" width="160" height="90">
+                </a>
+                <a href="giovani-volontari.html" class="giovani-link">Giovani Volontari</a>
+            </div>
+            <nav aria-label="Menu principale">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#scopri">Il Borgo</a></li>
+                    <li><a href="tutti-eventi.html">Eventi</a></li>
+                    <li><a href="cinema-10-anni.html">Cinema</a></li>
+                    <li><a href="index.html#info-point">Info Point</a></li>
+                    <li><a href="#contatti">Contatti</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="bv-hero">
+            <div class="container">
+                <h1><small>Il torneo di beach volley dei GVM</small>Beach Vollake</h1>
+                <p class="bv-lead">Volley + lake: dal 2022 il campo del Parco Biali, in riva al Lago di Endine, diventa per una settimana la spiaggia di Monasterolo. Squadre miste, partite al tramonto e il ricavato spesso destinato in beneficenza.</p>
+                <ul class="bv-chips">
+                    <li>5 edizioni</li>
+                    <li>4 vs 4 misto</li>
+                    <li>Parco Biali</li>
+                    <li>Con il Bar Biali</li>
+                </ul>
+                <div class="bv-actions">
+                    <a href="#albo-oro" class="bv-btn bv-btn-blue"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Albo d'oro</a>
+                    <a href="#anno-2026" class="bv-btn bv-btn-white">Edizione 2026</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bv-section">
+            <div class="container">
+                <h2>Cinque estati sotto rete</h2>
+                <p class="bv-intro">Nato nel 2022 come "Beach Volley @lake", dal 2024 il torneo si chiama Beach Vollake. Ogni anno è organizzato dai Giovani Volontari Monasterolo insieme al Bar Biali, che mette a disposizione il campo. Clicca su una locandina per ingrandirla.</p>
+
+                <ol class="bv-years" aria-label="Vai a un'edizione">
+                    <li><a href="#anno-2022">2022</a></li>
+                    <li><a href="#anno-2023">2023</a></li>
+                    <li><a href="#anno-2024">2024</a></li>
+                    <li><a href="#anno-2025">2025</a></li>
+                    <li><a href="#anno-2026">2026</a></li>
+                    <li><a href="#albo-oro">Albo d'oro</a></li>
+                </ol>
+
+                <article class="bv-edition" id="anno-2022">
+                    <div class="bv-posters">
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2022.jpg" aria-label="Ingrandisci la locandina 2022"><img src="assets/img/web/beach-storico/beach-2022.jpg" alt="Locandina del primo torneo Beach Volley @lake, 2022" width="945" height="945" loading="lazy"></button>
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2022-date.jpg" aria-label="Ingrandisci le date 2022"><img src="assets/img/web/beach-storico/beach-2022-date.jpg" alt="Date e premi del torneo 2022" width="946" height="946" loading="lazy"></button>
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2022-regole.jpg" aria-label="Ingrandisci le regole 2022"><img src="assets/img/web/beach-storico/beach-2022-regole.jpg" alt="Regole del torneo 2022" width="945" height="945" loading="lazy"></button>
+                    </div>
+                    <div>
+                        <div class="bv-ed-head"><span class="bv-ed-year">2022</span><span class="bv-ed-num">1ª edizione &middot; Beach Volley @lake</span></div>
+                        <h3>Si comincia, per una buona causa</h3>
+                        <p>Tre serate al Parco Biali con gironi il venerdì e il sabato e la finale la domenica. In palio buoni pasto e prodotti gastronomici, e tutto il ricavato al progetto "Monasterolo for Ukraina".</p>
+                        <ul class="bv-facts">
+                            <li><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>17, 18 e 19 giugno 2022, dalle 19:00 alle 23:00</span></li>
+                            <li><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>Partite 4 vs 4, massimo 6 giocatori per squadra, almeno 2 donne in campo</span></li>
+                            <li><i class="fa-solid fa-ticket" aria-hidden="true"></i><span>40 € a squadra, con iscrizione CSI e assicurazione</span></li>
+                        </ul>
+                        <span class="bv-charity"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Ricavato a "Monasterolo for Ukraina"</span>
+                    </div>
+                </article>
+
+                <article class="bv-edition" id="anno-2023">
+                    <div class="bv-posters">
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2023.jpg" aria-label="Ingrandisci la locandina 2023"><img src="assets/img/web/beach-storico/beach-2023.jpg" alt="Locandina del secondo torneo Beach Volley @lake, 2023" width="1000" height="1000" loading="lazy"></button>
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2023-date.jpg" aria-label="Ingrandisci le date 2023"><img src="assets/img/web/beach-storico/beach-2023-date.jpg" alt="Date e premi del torneo 2023" width="1000" height="1000" loading="lazy"></button>
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2023-regole.jpg" aria-label="Ingrandisci le regole 2023"><img src="assets/img/web/beach-storico/beach-2023-regole.jpg" alt="Regole del torneo 2023" width="1000" height="1000" loading="lazy"></button>
+                    </div>
+                    <div>
+                        <div class="bv-ed-head"><span class="bv-ed-year">2023</span><span class="bv-ed-num">2ª edizione &middot; Beach Volley @lake</span></div>
+                        <h3>Quattro serate e la Proloco in squadra</h3>
+                        <p>Il torneo cresce: tre sere di gironi e le finali la domenica, con la Proloco tra gli organizzatori. Gironi su 2 set da 21 punti, semifinali e finali al meglio dei 3 set. Un gadget per ogni giocatore e prodotti gastronomici per i primi quattro.</p>
+                        <ul class="bv-facts">
+                            <li><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>Dall'8 all'11 giugno 2023, dalle 19:00 alle 23:00</span></li>
+                            <li><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>4 vs 4, massimo 6 iscritti, almeno 2 donne in campo, nati dal 2007</span></li>
+                            <li><i class="fa-solid fa-ticket" aria-hidden="true"></i><span>40 € per una squadra da 4, più 5 € per ogni giocatore aggiuntivo</span></li>
+                        </ul>
+                        <span class="bv-charity"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Parte del ricavato a "Voglia di Scuola"</span>
+                    </div>
+                </article>
+
+                <article class="bv-edition" id="anno-2024">
+                    <div class="bv-posters">
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2024.jpg" aria-label="Ingrandisci la locandina 2024"><img src="assets/img/web/beach-storico/beach-2024.jpg" alt="Locandina del 3° torneo Beach Vollake, 2024" width="896" height="897" loading="lazy"></button>
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2024-info.jpg" aria-label="Ingrandisci le informazioni 2024"><img src="assets/img/web/beach-storico/beach-2024-info.jpg" alt="Regolamento del torneo 2024" width="895" height="890" loading="lazy"></button>
+                    </div>
+                    <div>
+                        <div class="bv-ed-head"><span class="bv-ed-year">2024</span><span class="bv-ed-num">3ª edizione &middot; Beach Vollake</span></div>
+                        <h3>Nasce il Beach Vollake</h3>
+                        <p>Al terzo anno il torneo cambia nome e grafica e diventa il Beach Vollake, "4x4 misto". Tre serate al Parco Biali, con premi e buoni di natura gastronomica e iscrizioni online.</p>
+                        <ul class="bv-facts">
+                            <li><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>14, 15 e 16 giugno 2024: venerdì e sabato dalle 19:00, domenica dalle 18:00</span></li>
+                            <li><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>Massimo 6 giocatori, almeno 2 donne in campo, tesserati FIPAV al massimo in Serie D, nati dal 2008</span></li>
+                            <li><i class="fa-solid fa-ticket" aria-hidden="true"></i><span>40 € con 4 giocatori, 5 € per ogni giocatore aggiunto</span></li>
+                        </ul>
+                        <ul class="bv-podium-inline" aria-label="Podio 2024">
+                            <li>1° Ottavo colle di Roma, quasi</li>
+                            <li>2° EL strutture</li>
+                            <li>3° Fanciulle e vecchietti</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="bv-edition" id="anno-2025">
+                    <div class="bv-posters">
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2025.jpg" aria-label="Ingrandisci la locandina 2025"><img src="assets/img/web/beach-storico/beach-2025.jpg" alt="Locandina del 4° torneo Beach Vollake, 2025" width="1000" height="1000" loading="lazy"></button>
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2025-info.jpg" aria-label="Ingrandisci le informazioni 2025"><img src="assets/img/web/beach-storico/beach-2025-info.jpg" alt="Regolamento del torneo 2025" width="1000" height="1000" loading="lazy"></button>
+                    </div>
+                    <div>
+                        <div class="bv-ed-head"><span class="bv-ed-year">2025</span><span class="bv-ed-num">4ª edizione &middot; Beach Vollake</span></div>
+                        <h3>Una settimana intera</h3>
+                        <p>Il torneo si sposta a luglio e si allunga: sei giorni di partite, dal lunedì al venerdì alle 19:30 e il sabato dalle 18:00.</p>
+                        <ul class="bv-facts">
+                            <li><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>Dal 7 al 12 luglio 2025, Parco Biali</span></li>
+                            <li><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>Massimo 6 giocatori, almeno 2 donne in campo, tesserati FIPAV al massimo in Serie D, nati dal 2008</span></li>
+                            <li><i class="fa-solid fa-ticket" aria-hidden="true"></i><span>40 € con 4 giocatori, 5 € per ogni giocatore aggiunto</span></li>
+                        </ul>
+                        <span class="bv-charity"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Tutto il ricavato in beneficenza</span>
+                    </div>
+                </article>
+
+                <article class="bv-edition" id="anno-2026">
+                    <div class="bv-posters">
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2026.jpg" aria-label="Ingrandisci la locandina 2026"><img src="assets/img/web/beach-storico/beach-2026.jpg" alt="Locandina del Torneo Beach Vollake 2026" width="1080" height="1350" loading="lazy"></button>
+                        <button type="button" class="bv-poster" data-full="assets/img/web/beach-storico/beach-2026-info.jpg" aria-label="Ingrandisci le informazioni 2026"><img src="assets/img/web/beach-storico/beach-2026-info.jpg" alt="Informazioni generali del torneo 2026" width="1080" height="1350" loading="lazy"></button>
+                    </div>
+                    <div>
+                        <div class="bv-ed-head"><span class="bv-ed-year">2026</span><span class="bv-ed-num">5ª edizione &middot; Beach Vollake</span></div>
+                        <h3>Una decina di squadre, una settimana di sfide</h3>
+                        <p>Dal 22 al 28 giugno una decina di squadre si sono sfidate al campo del Bar Biali, dal lunedì al venerdì dalle 19:00 alle 23:30 e il sabato dalle 18:00. Iscrizione a 15 € a giocatore, nati dal 2010.</p>
+                        <ul class="bv-podium-inline" aria-label="Classifica 2026">
+                            <li>1° Moral winners</li>
+                            <li>2° Bar per passione non per moda</li>
+                            <li>3° Gli imprevisti</li>
+                            <li>4° So mia</li>
+                        </ul>
+                        <a href="evento.html?id=beach-vollake" class="bv-link">Tutte le info dell'edizione 2026 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="bv-section bv-section-alt" id="albo-oro">
+            <div class="container">
+                <h2>Albo d'oro</h2>
+                <p class="bv-intro">Le squadre sul podio di ogni edizione. Stiamo recuperando i risultati degli anni passati: la tabella si aggiornerà presto.</p>
+                <div class="bv-table-wrap">
+                    <table class="bv-table">
+                        <thead>
+                            <tr><th scope="col">Edizione</th><th scope="col">1° posto</th><th scope="col">2° posto</th><th scope="col">3° posto</th><th scope="col">4° posto</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">2026 &middot; 5ª</th><td class="gold"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Moral winners</td><td>Bar per passione non per moda</td><td>Gli imprevisti</td><td>So mia</td></tr>
+                            <tr><th scope="row">2025 &middot; 4ª</th><td class="tbd" colspan="4">In aggiornamento</td></tr>
+                            <tr><th scope="row">2024 &middot; 3ª</th><td class="gold"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Ottavo colle di Roma, quasi</td><td>EL strutture</td><td>Fanciulle e vecchietti</td><td class="tbd">&mdash;</td></tr>
+                            <tr><th scope="row">2023 &middot; 2ª</th><td class="tbd" colspan="4">In aggiornamento</td></tr>
+                            <tr><th scope="row">2022 &middot; 1ª</th><td class="tbd" colspan="4">In aggiornamento</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="bv-section">
+            <div class="container">
+                <div class="bv-thanks">
+                    <div>
+                        <h2>Grazie, Bar Biali</h2>
+                        <p>Ogni anno il Bar Biali ci mette a disposizione il campo da gioco: senza di loro il Beach Vollake non esisterebbe. Vuoi iscrivere la tua squadra alla prossima edizione? Seguici per non perdere l'apertura delle iscrizioni.</p>
+                    </div>
+                    <div class="bv-actions">
+                        <a href="https://www.instagram.com/giovanivolontarimonasterolo" target="_blank" rel="noopener" class="bv-btn bv-btn-white"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram GVM</a>
+                        <a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="bv-btn bv-btn-white"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Canale WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="poster-lightbox" id="poster-lightbox" aria-label="Locandina ingrandita">
+        <button type="button" class="poster-lightbox-close" aria-label="Chiudi"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </dialog>
+
+    <footer id="contatti" class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="assets/img/web/logo-proloco.png" alt="Proloco Monasterolo del Castello" width="160" height="90" loading="lazy">
+                <p>Valorizziamo il nostro territorio: arte, cultura e natura sul Lago di Endine.</p>
+            </div>
+            <div>
+                <h3>Esplora</h3>
+                <ul class="footer-links">
+                    <li><a href="giovani-volontari.html">Giovani Volontari</a></li>
+                    <li><a href="cinema-10-anni.html">Cinema all'aperto</a></li>
+                    <li><a href="piazza-dance.html">Piazza Dance</a></li>
+                    <li><a href="tutti-eventi.html">Tutti gli eventi</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contatti</h3>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Via Biali, 1 &middot; 24060 Monasterolo del Castello (BG)</li>
+                    <li><a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="wa-link"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Canale WhatsApp</a></li>
+                    <li><a href="https://www.facebook.com/proloco.monasterolo" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</a></li>
+                    <li><a href="https://www.instagram.com/prolocomonasterolodelcastello" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram Proloco</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; <span data-year>2026</span> Proloco Monasterolo del Castello &middot; Giovani Volontari Monasterolo.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        // Locandine ingrandibili
+        (function () {
+            const lightbox = document.getElementById('poster-lightbox');
+            if (!lightbox || typeof lightbox.showModal !== 'function') return;
+            const img = document.createElement('img');
+            lightbox.appendChild(img);
+            document.querySelectorAll('.bv-poster[data-full]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    img.src = btn.dataset.full;
+                    img.alt = btn.querySelector('img')?.alt || '';
+                    lightbox.showModal();
+                });
+            });
+            lightbox.querySelector('.poster-lightbox-close').addEventListener('click', () => lightbox.close());
+            lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
+        })();
+    </script>
+</body>
+</html>

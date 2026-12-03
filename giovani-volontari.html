@@ -364,6 +364,8 @@
 
         .gvm-story-quote mark.acc { color: #E46BC2; }
 
+        .gvm-story-flip { grid-template-columns: 1fr 1.618fr; }
+
         .gvm-then-now {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -438,6 +440,7 @@
             .gvm-hero-grid,
             .gvm-split,
             .gvm-story,
+            .gvm-story-flip,
             .gvm-join { grid-template-columns: 1fr; }
 
             .gvm-logo-wrap { order: -1; width: min(60%, 240px); justify-self: start; }
@@ -504,7 +507,11 @@
                  cambia link, immagine (in assets/img/web/) e etichetta. Lo scorrimento si adatta da solo. -->
             <div class="poster-ribbon" aria-label="Le locandine dei nostri eventi">
                 <div class="poster-ribbon-track">
-                    <a href="evento.html?id=beach-vollake"><img src="assets/img/web/beach-vollake-2026.jpg" alt="Locandina Torneo Beach Vollake 2026" loading="lazy"><span>Beach Vollake 2026</span></a>
+                    <a href="beach-vollake.html#anno-2026"><img src="assets/img/web/beach-vollake-2026.jpg" alt="Locandina Torneo Beach Vollake 2026" loading="lazy"><span>Beach Vollake 2026</span></a>
+                    <a href="beach-vollake.html#anno-2025"><img src="assets/img/web/beach-storico/beach-2025.jpg" alt="Locandina Beach Vollake 2025" loading="lazy"><span>Beach Vollake 2025</span></a>
+                    <a href="beach-vollake.html#anno-2024"><img src="assets/img/web/beach-storico/beach-2024.jpg" alt="Locandina Beach Vollake 2024" loading="lazy"><span>Beach Vollake 2024</span></a>
+                    <a href="beach-vollake.html#anno-2023"><img src="assets/img/web/beach-storico/beach-2023.jpg" alt="Locandina Beach Volley @lake 2023" loading="lazy"><span>Beach Volley 2023</span></a>
+                    <a href="beach-vollake.html#anno-2022"><img src="assets/img/web/beach-storico/beach-2022.jpg" alt="Locandina Beach Volley @lake 2022" loading="lazy"><span>Beach Volley 2022</span></a>
                     <a href="cinema-10-anni.html#anno-2017"><img src="assets/img/web/cinema-storico/cinema-2017.jpg" alt="Locandina Cinema all'aperto 2017" loading="lazy"><span>Cinema 2017</span></a>
                     <a href="cinema-10-anni.html#anno-2018"><img src="assets/img/web/cinema-storico/cinema-2018.jpg" alt="Locandina Cinema all'aperto 2018" loading="lazy"><span>Cinema 2018</span></a>
                     <a href="cinema-10-anni.html#anno-2019"><img src="assets/img/web/cinema-storico/cinema-2019.jpg" alt="Locandina Cinema all'aperto 2019" loading="lazy"><span>Cinema 2019</span></a>
@@ -567,9 +574,9 @@
                         </a>
                     </li>
                     <li data-reveal>
-                        <a href="evento.html?id=beach-vollake">
+                        <a href="beach-vollake.html">
                             <h3>Beach Vollake</h3>
-                            <div><span class="when">Fine giugno &middot; 5 edizioni</span><p>Il nostro torneo di beach volley al campo del Bar Biali, una settimana di partite in riva al lago.</p></div>
+                            <div><span class="when">Giugno &ndash; Luglio &middot; dal 2022, 5 edizioni</span><p>Il nostro torneo di beach volley al campo del Bar Biali, una settimana di partite in riva al lago.</p></div>
                             <span class="arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                         </a>
                     </li>
@@ -628,6 +635,29 @@
             </div>
         </section>
 
+        <!-- BEACH VOLLAKE -->
+        <section class="gvm-section">
+            <div class="gvm-wrap gvm-story gvm-story-flip">
+                <div class="gvm-then-now" data-reveal>
+                    <figure>
+                        <img src="assets/img/web/beach-storico/beach-2022.jpg" alt="La locandina del primo torneo di beach volley, 2022" loading="lazy">
+                        <figcaption>2022 &middot; 1ª edizione</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/img/web/beach-vollake-2026.jpg" alt="La locandina del Beach Vollake 2026" loading="lazy">
+                        <figcaption>2026 &middot; 5ª edizione</figcaption>
+                    </figure>
+                </div>
+                <div data-reveal>
+                    <p class="gvm-story-quote">Da <mark>tre serate</mark> per l'Ucraina a <mark class="acc">una settimana</mark> di beach volley in riva al lago.</p>
+                    <div class="gvm-body">
+                        <p>Nel 2022 il primo "Beach Volley @lake" al Parco Biali, con tutto il ricavato al progetto Monasterolo for Ukraina. Poi la beneficenza per "Voglia di Scuola", il nuovo nome <strong>Beach Vollake</strong> nel 2024 e, nel 2026, una decina di squadre in campo per tutta una settimana.</p>
+                    </div>
+                    <a href="beach-vollake.html" class="gvm-btn gvm-btn-ghost">Edizioni e albo d'oro <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </section>
+
 
         <!-- UNISCITI -->
         <section class="gvm-section">
@@ -658,6 +688,7 @@
                     <li><a href="tutti-eventi.html">Tutti gli eventi</a></li>
                     <li><a href="cinema-10-anni.html">Cinema all'aperto</a></li>
                     <li><a href="piazza-dance.html">Piazza Dance</a></li>
+                    <li><a href="beach-vollake.html">Beach Vollake</a></li>
                 </ul>
             </div>
             <div>
@@ -665,6 +696,10 @@
                 <ul class="footer-links">
                     <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Via Biali, 1 &middot; 24060 Monasterolo del Castello (BG)</li>
                     <li><a href="https://whatsapp.com/channel/0029VaisvW07DAX7TVEEa43T" target="_blank" rel="noopener" class="wa-link"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Canale WhatsApp</a></li>
+                    <li><a href="https://www.facebook.com/proloco.monasterolo" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</a></li>
+                    <li><a href="https://www.instagram.com/prolocomonasterolodelcastello" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram Proloco</a></li>
+                    <li><a href="https://www.instagram.com/giovanivolontarimonasterolo" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram GVM</a></li>
+                    <li><a href="https://www.youtube.com/@GVMMonasterolo" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube GVM</a></li>
                 </ul>
             </div>
         </div>
